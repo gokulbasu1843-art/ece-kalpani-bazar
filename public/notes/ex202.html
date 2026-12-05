@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Excel Complete Notes | ECE Kalpani Bazar</title>
+<style>
+:root{--navy:#174a70;--blue:#2878ad;--green:#4f7f45;--ink:#202833;--line:#dce4eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:1px;background:#edf2f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#2d6590,#2878ad);color:white;padding:24px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:.5px}header p{margin:6px 0 0;color:#fae5e5}
+.toolbar{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--navy);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e7eef4;color:var(--navy)}
+.layout{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;align-items:start}
+nav{position:sticky;top:68px;max-height:calc(100vh - 85px);overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:16px}
+nav h2{font-size:17px;color:var(--navy);margin:0 0 10px}nav a{display:block;color:#334155;text-decoration:none;font-size:13px;padding:5px 2px;border-bottom:1px solid #f0f2f4}
+nav a:hover{color:var(--blue)}main{min-width:0}
+.paper{position:relative;isolation:isolate;background:white;border:0;border-radius:0;padding:18px;margin:0;overflow:hidden;box-shadow:none}
+.paper:before{content:"ECE KALPANI BAZAR";position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:clamp(28px,5vw,58px);font-weight:800;letter-spacing:4px;white-space:nowrap;color:rgba(31,78,121,.075);pointer-events:none}
+h1{color:#13592f;font-size:25px;line-height:1.25;border-bottom:2px solid #86b99a;padding-bottom:9px;margin:24px 0 14px;break-after:avoid}
+h1:first-child{margin-top:0}h2{color:var(--blue);font-size:19px;margin:22px 0 8px;break-after:avoid}h3{color:var(--green);font-size:15px;margin:18px 0 7px;break-after:avoid}
+p{margin:7px 0 11px}li{margin:4px 0}ul,ol{padding-left:24px}.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:rgba(255,255,255,.9)}th{background:var(--navy);color:white;text-align:left}
+th,td{border:1px solid #d5dee7;padding:8px 10px;vertical-align:top}tr:nth-child(even) td{background:#f5f8fb}
+.cover-title{text-align:center;font-size:clamp(32px,5vw,48px);border:0;margin:16px 0;color:#14532d}
+footer{text-align:center;color:#667085;font-size:12px;padding:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:260px}}
+@media print{
+ @page{size:A4;margin:1}
+ body{background:white;font-size:10pt;margin:0}header{background:white!important;color:#174a70!important;padding:8px 0}
+ .toolbar,nav{display:none!important}.layout{display:block;max-width:none;margin:0;padding:0}
+ .paper{border:0;border-radius:0;box-shadow:none;padding:5px;margin:0;overflow:visible;break-inside:auto}
+ .paper:before{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:42pt;color:rgba(31,78,121,.07)}
+ h1,h2,h3{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}p,li{orphans:3;widows:3}footer{display:none}
+}
+</style></head><body>
+<header><h1>MICROSOFT EXCEL</h1><p>Complete Basic to Advanced Notes • ADCA / PGDCA</p><p>ECE KALPANI BAZAR</p></header>
+<div class="toolbar"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button></div>
+<div class="layout"><nav><h2>Table of Contents</h2><div id="toc"></div></nav>
+<main><section class="paper" id="notes"><p>MICROSOFT</p>
+<p>EXCEL</p>
+<p>COMPLETE BASIC TO ADVANCED NOTES</p>
+<p>For ADCA / PGDCA Students</p>
+<p>Theory • Examples • Practical Work • Shortcuts</p>
+<div class='table-wrap'><table><tr><th>Course details</th><th>Description</th></tr><tr><td>Level</td><td>Complete Basic to Advanced</td></tr><tr><td>Learning method</td><td>Step-by-step theory and hands-on practice</td></tr><tr><td>Software</td><td>Microsoft Excel (desktop versions; some features vary by version)</td></tr></table></div>
+<p>STUDENT STUDY MATERIAL</p>
+<h1>How to Use These Notes</h1>
+<li>Read each chapter in order. Practise every formula in Excel instead of only memorising it.</li>
+<li>Type the sample data exactly as shown. Then enter the formula in the suggested cell.</li>
+<li>Save your work regularly using Ctrl + S.</li>
+<li>Excel versions differ. Microsoft 365 and newer desktop versions include functions such as XLOOKUP, FILTER and UNIQUE; older versions may not.</li>
+<li>Formula examples use commas between arguments. Some regional settings use semicolons instead.</li>
+<h1>Course Learning Outcomes</h1>
+<li>Understand the Excel interface, workbook, worksheet, rows, columns and cells.</li>
+<li>Enter, edit, format, organise, validate and protect data.</li>
+<li>Create formulas using cell references and built-in functions.</li>
+<li>Analyse data with sorting, filtering, charts, tables and PivotTables.</li>
+<li>Use lookup, logical, text, date and dynamic array functions.</li>
+<li>Prepare professional reports and print-ready worksheets.</li>
+<h1>Contents</h1>
+<li>1. Introduction to MS Excel</li>
+<li>2. Excel Interface and Workbook Structure</li>
+<li>3. Rows, Columns, Cells and Ranges</li>
+<li>4. Data Entry and Editing</li>
+<li>5. Saving, Opening and Managing Workbooks</li>
+<li>6. Formatting Cells</li>
+<li>7. Number Formats and Custom Formats</li>
+<li>8. Formula Basics and Operators</li>
+<li>9. Cell References</li>
+<li>10. Basic Mathematical and Statistical Functions</li>
+<li>11. Logical Functions</li>
+<li>12. Conditional Counting and Summing</li>
+<li>13. Text Functions</li>
+<li>14. Date and Time Functions</li>
+<li>15. Lookup and Reference Functions</li>
+<li>16. Dynamic Array Functions</li>
+<li>17. Sorting and Filtering</li>
+<li>18. Excel Tables</li>
+<li>19. Conditional Formatting</li>
+<li>20. Data Validation</li>
+<li>21. Charts and Data Visualisation</li>
+<li>22. PivotTables and PivotCharts</li>
+<li>23. What-If Analysis</li>
+<li>24. Importing, Cleaning and Transforming Data</li>
+<li>25. Page Layout and Printing</li>
+<li>26. Protection and Collaboration</li>
+<li>27. Macros and VBA Basics</li>
+<li>28. Error Messages and Troubleshooting</li>
+<li>29. Keyboard Shortcut Keys</li>
+<li>30. Practical Projects</li>
+<li>31. Revision Questions and Answer Key</li>
+<h1>1. Introduction to MS Excel</h1>
+<p>Microsoft Excel is a spreadsheet application developed by Microsoft. It helps users enter, calculate, organise, analyse and present information.</p>
+<h2>Uses of Excel</h2>
+<li>Preparing student mark sheets and result sheets.</li>
+<li>Making salary sheets, budgets, bills and invoices.</li>
+<li>Maintaining stock, attendance and customer records.</li>
+<li>Calculating totals, averages, percentages and commissions.</li>
+<li>Preparing charts, reports and summaries.</li>
+<h2>Important Features</h2>
+<div class='table-wrap'><table><tr><th>Feature</th><th>Meaning</th></tr><tr><td>Calculation</td><td>Performs calculations using formulas and functions.</td></tr><tr><td>Data organisation</td><td>Stores information in rows and columns.</td></tr><tr><td>Formatting</td><td>Changes font, colour, borders, alignment and number display.</td></tr><tr><td>Analysis</td><td>Sorts, filters, summarises and compares data.</td></tr><tr><td>Visualisation</td><td>Displays information through charts and conditional formatting.</td></tr><tr><td>Automation</td><td>Uses formulas, templates, macros and Power Query.</td></tr></table></div>
+<h2>Starting Excel</h2>
+<li>Open the Start menu and search for Excel.</li>
+<li>Open Microsoft Excel.</li>
+<li>Choose Blank workbook or a template.</li>
+<li>Enter data in cells and save the workbook.</li>
+<h2>Practical Exercise</h2>
+<li>Open Excel and create a blank workbook.</li>
+<li>Enter your name, course and date in three cells.</li>
+<li>Save the file as My_First_Workbook.xlsx.</li>
+<h1>2. Excel Interface and Workbook Structure</h1>
+<p>The Excel window contains tools that help you work with spreadsheet data.</p>
+<div class='table-wrap'><table><tr><th>Part</th><th>Purpose</th></tr><tr><td>Title Bar</td><td>Shows the workbook name.</td></tr><tr><td>Quick Access Toolbar</td><td>Contains frequently used commands such as Save and Undo.</td></tr><tr><td>File tab</td><td>Opens Backstage view for New, Open, Save, Print and Options.</td></tr><tr><td>Ribbon</td><td>Contains tabs and groups of commands.</td></tr><tr><td>Name Box</td><td>Shows the active cell address; can also jump to a cell or range.</td></tr><tr><td>Formula Bar</td><td>Displays or edits the content of the active cell.</td></tr><tr><td>Worksheet Area</td><td>The grid where data is entered.</td></tr><tr><td>Sheet Tabs</td><td>Switch between worksheets.</td></tr><tr><td>Status Bar</td><td>Shows status and quick calculations such as Average and Sum.</td></tr></table></div>
+<h2>Workbook and Worksheet</h2>
+<p>A workbook is an Excel file. It can contain one or more worksheets. A worksheet is a single spreadsheet made of rows and columns. A workbook is commonly saved with the .xlsx extension.</p>
+<p>Example: School_Record.xlsx is a workbook. Its sheets may be named Class 8, Class 9 and Class 10.</p>
+<h2>Practical Exercise</h2>
+<li>Create a workbook named College_Record.xlsx.</li>
+<li>Rename Sheet1 to Student Data.</li>
+<li>Add two more sheets named Fees and Attendance.</li>
+<li>Change the tab colour of the Fees sheet.</li>
+<h1>3. Rows, Columns, Cells and Ranges</h1>
+<p>A worksheet is a grid of rows and columns. Their intersection is called a cell.</p>
+<div class='table-wrap'><table><tr><th>Term</th><th>Explanation</th><th>Example</th></tr><tr><td>Row</td><td>Horizontal line identified by numbers.</td><td>Row 5</td></tr><tr><td>Column</td><td>Vertical line identified by letters.</td><td>Column C</td></tr><tr><td>Cell</td><td>Intersection of a row and a column.</td><td>C5</td></tr><tr><td>Active cell</td><td>Currently selected cell.</td><td>The cell with a border</td></tr><tr><td>Range</td><td>A group of one or more cells.</td><td>A1:C5</td></tr><tr><td>Cell address</td><td>Column letter followed by row number.</td><td>B7</td></tr></table></div>
+<p>In modern Excel, a worksheet has 1,048,576 rows and 16,384 columns (A to XFD).</p>
+<h2>Practical Exercise</h2>
+<li>Select cell D8 using the Name Box.</li>
+<li>Select range A1:C10.</li>
+<li>Select an entire row and an entire column.</li>
+<li>Enter values in A1, B1 and C1.</li>
+<h1>4. Data Entry and Editing</h1>
+<h2>Types of Data</h2>
+<div class='table-wrap'><table><tr><th>Data type</th><th>Example</th><th>Use</th></tr><tr><td>Text</td><td>Rahul, Computer</td><td>Names and labels</td></tr><tr><td>Number</td><td>450, 78.5</td><td>Amounts and quantities</td></tr><tr><td>Date</td><td>04-12-2026</td><td>Dates</td></tr><tr><td>Time</td><td>10:30 AM</td><td>Time values</td></tr><tr><td>Formula</td><td>=A1+B1</td><td>Calculation</td></tr></table></div>
+<h2>Entering and Editing Data</h2>
+<li>Select a cell, type the value and press Enter.</li>
+<li>Press F2 or double-click a cell to edit its contents.</li>
+<li>Use Delete to clear cell contents; it does not remove the cell itself.</li>
+<li>Use Ctrl + Z to undo and Ctrl + Y to redo.</li>
+<li>Use AutoFill by dragging the fill handle to copy values or continue a series.</li>
+<li>Use Find and Replace to locate or change repeated text.</li>
+<h2>Useful Data Entry Tips</h2>
+<p>To keep a number such as 00125 as text, format the cell as Text before typing, or type an apostrophe first: &#x27;00125. To enter a line break inside a cell on Windows, use Alt + Enter.</p>
+<h2>Practical Exercise</h2>
+<li>Create columns: Roll No, Student Name, Class and Phone Number.</li>
+<li>Enter records for five students.</li>
+<li>Edit one student&#x27;s name and undo the change.</li>
+<li>Use Find to locate a student&#x27;s name.</li>
+<li>Fill the numbers 1 to 20 using AutoFill.</li>
+<h1>5. Saving, Opening and Managing Workbooks</h1>
+<div class='table-wrap'><table><tr><th>Command</th><th>Description</th></tr><tr><td>New</td><td>Creates a new workbook.</td></tr><tr><td>Open</td><td>Opens an existing workbook.</td></tr><tr><td>Save</td><td>Saves changes to the current file.</td></tr><tr><td>Save As</td><td>Saves a copy with a new name, location or file type.</td></tr><tr><td>Export</td><td>Creates formats such as PDF.</td></tr><tr><td>Close</td><td>Closes the current workbook.</td></tr></table></div>
+<p>Common Excel file types: .xlsx (standard workbook), .xlsm (macro-enabled workbook), .xls (older Excel format), .csv (comma-separated text data), .xltx (template) and .pdf (fixed-layout document). CSV generally stores one sheet and does not preserve formatting, formulas or multiple worksheets.</p>
+<h2>Practical Exercise</h2>
+<li>Save a workbook in .xlsx format.</li>
+<li>Use Save As to create a second copy.</li>
+<li>Export a worksheet as PDF.</li>
+<li>Open a CSV file and observe how the data is displayed.</li>
+<h1>6. Formatting Cells</h1>
+<p>Formatting changes the appearance of data. It does not normally change the stored value.</p>
+<div class='table-wrap'><table><tr><th>Formatting tool</th><th>Purpose</th></tr><tr><td>Font</td><td>Changes font type, size, bold, italic and underline.</td></tr><tr><td>Fill Colour</td><td>Adds a background colour to cells.</td></tr><tr><td>Font Colour</td><td>Changes text colour.</td></tr><tr><td>Borders</td><td>Adds lines around cells.</td></tr><tr><td>Alignment</td><td>Aligns text horizontally or vertically.</td></tr><tr><td>Wrap Text</td><td>Displays long content on multiple lines within a cell.</td></tr><tr><td>Merge &amp; Center</td><td>Combines selected cells and centres the displayed content; use carefully because only the upper-left value is retained.</td></tr><tr><td>Format Painter</td><td>Copies formatting from one area to another.</td></tr></table></div>
+<h2>Practical Exercise</h2>
+<li>Create a heading Student Mark Sheet.</li>
+<li>Make the heading bold, 16 pt and centred.</li>
+<li>Apply borders to the table.</li>
+<li>Use Wrap Text for long headings.</li>
+<li>Apply a fill colour to the heading row.</li>
+<h1>7. Number Formats and Custom Formats</h1>
+<p>Number formatting controls how a value is displayed. For example, the number 0.25 can be displayed as 25% without changing its underlying value.</p>
+<div class='table-wrap'><table><tr><th>Format</th><th>Example display</th><th>Typical use</th></tr><tr><td>General</td><td>1250</td><td>Default display</td></tr><tr><td>Number</td><td>1,250.00</td><td>Quantities</td></tr><tr><td>Currency</td><td>₹1,250.00</td><td>Money</td></tr><tr><td>Accounting</td><td>₹ 1,250.00</td><td>Financial reports</td></tr><tr><td>Percentage</td><td>25%</td><td>Rates</td></tr><tr><td>Date</td><td>04-Dec-2026</td><td>Dates</td></tr><tr><td>Time</td><td>10:30 AM</td><td>Time</td></tr><tr><td>Text</td><td>00125</td><td>Codes and IDs</td></tr></table></div>
+<p>Custom format examples: 0.00 displays two decimal places; #,##0 displays thousands separators; 0% displays a percentage with no decimal places; dd-mmm-yyyy displays a date such as 04-Dec-2026.</p>
+<h2>Practical Exercise</h2>
+<li>Format a list of prices as Currency.</li>
+<li>Display marks with zero decimal places.</li>
+<li>Format a decimal as Percentage.</li>
+<li>Display a date in dd-mmm-yyyy format.</li>
+<h1>8. Formula Basics and Operators</h1>
+<p>A formula is an expression that performs a calculation. Every Excel formula begins with an equal sign (=).</p>
+<div class='table-wrap'><table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td>+</td><td>Addition</td><td>=A1+B1</td></tr><tr><td>-</td><td>Subtraction</td><td>=A1-B1</td></tr><tr><td>*</td><td>Multiplication</td><td>=A1*B1</td></tr><tr><td>/</td><td>Division</td><td>=A1/B1</td></tr><tr><td>^</td><td>Power</td><td>=A1^2</td></tr><tr><td>&amp;</td><td>Joins text</td><td>=A1&amp;&quot; &quot;&amp;B1</td></tr><tr><td>=</td><td>Equal to</td><td>=A1=B1</td></tr><tr><td>&gt;</td><td>Greater than</td><td>=A1&gt;50</td></tr><tr><td>&lt;</td><td>Less than</td><td>=A1&lt;50</td></tr></table></div>
+<p>Order of calculation: parentheses first, then powers, multiplication and division, and finally addition and subtraction. Use parentheses to make the intended order clear.</p>
+<h3>Example: Calculate total and percentage</h3>
+<p>A1: EnglishB1: MathsC1: ScienceD1: TotalE1: Percentage</p>
+<p>708090=SUM(A2:C2)=D2/300*100</p>
+<h2>Practical Exercise</h2>
+<li>Enter 125 in A1 and 25 in B1.</li>
+<li>Calculate addition, subtraction, multiplication and division.</li>
+<li>Calculate 15% of 2,000.</li>
+<li>Use parentheses in =(10+5)*2.</li>
+<h1>9. Cell References</h1>
+<p>A cell reference identifies a cell used in a formula. References are important when copying formulas.</p>
+<div class='table-wrap'><table><tr><th>Reference</th><th>Example</th><th>Behaviour when copied</th></tr><tr><td>Relative</td><td>A1</td><td>Changes based on the new formula location.</td></tr><tr><td>Absolute</td><td>$A$1</td><td>Column and row remain fixed.</td></tr><tr><td>Mixed: fixed column</td><td>$A1</td><td>Column A remains fixed; row can change.</td></tr><tr><td>Mixed: fixed row</td><td>A$1</td><td>Row 1 remains fixed; column can change.</td></tr></table></div>
+<p>Press F4 while editing a reference to cycle through reference types in many desktop versions of Excel.</p>
+<h3>Example: Tax calculation</h3>
+<p>Item PriceTax RateTax Amount</p>
+<p>100018%=A2*$B$2</p>
+<p>200018%=A3*$B$2</p>
+<p>Here, the tax rate is stored in B2. The absolute reference $B$2 keeps the tax-rate cell fixed when the formula is copied down.</p>
+<h2>Practical Exercise</h2>
+<li>Create a price list and a fixed GST/tax-rate cell for a classroom exercise.</li>
+<li>Use an absolute reference to calculate tax for five products.</li>
+<li>Copy the formula down and observe the references.</li>
+<h1>10. Basic Mathematical and Statistical Functions</h1>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr><tr><td>SUM</td><td>=SUM(A1:A10)</td><td>Adds values.</td></tr><tr><td>AVERAGE</td><td>=AVERAGE(A1:A10)</td><td>Returns arithmetic mean.</td></tr><tr><td>MAX</td><td>=MAX(A1:A10)</td><td>Returns the largest value.</td></tr><tr><td>MIN</td><td>=MIN(A1:A10)</td><td>Returns the smallest value.</td></tr><tr><td>COUNT</td><td>=COUNT(A1:A10)</td><td>Counts cells containing numbers.</td></tr><tr><td>COUNTA</td><td>=COUNTA(A1:A10)</td><td>Counts non-empty cells.</td></tr><tr><td>COUNTBLANK</td><td>=COUNTBLANK(A1:A10)</td><td>Counts blank cells.</td></tr><tr><td>ROUND</td><td>=ROUND(A1,2)</td><td>Rounds to two decimal places.</td></tr><tr><td>ABS</td><td>=ABS(A1)</td><td>Returns the absolute value.</td></tr><tr><td>PRODUCT</td><td>=PRODUCT(A1:A5)</td><td>Multiplies values.</td></tr></table></div>
+<h3>Sample marks</h3>
+<div class='table-wrap'><table><tr><th>Student</th><th>Marks</th></tr><tr><td>Student</td><td>Marks</td></tr><tr><td>Asha</td><td>78</td></tr><tr><td>Ravi</td><td>65</td></tr><tr><td>Mina</td><td>92</td></tr><tr><td>John</td><td>55</td></tr></table></div>
+<p>If marks are in B2:B5, use =SUM(B2:B5), =AVERAGE(B2:B5), =MAX(B2:B5) and =MIN(B2:B5).</p>
+<h2>Practical Exercise</h2>
+<li>Enter marks of ten students.</li>
+<li>Find total, average, highest and lowest marks.</li>
+<li>Count how many numerical marks are entered.</li>
+<li>Round an average to two decimal places.</li>
+<h1>11. Logical Functions</h1>
+<p>Logical functions test conditions and return results based on whether a condition is TRUE or FALSE.</p>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Meaning</th></tr><tr><td>IF</td><td>=IF(A1&gt;=33,&quot;Pass&quot;,&quot;Fail&quot;)</td><td>Returns one result if true and another if false.</td></tr><tr><td>AND</td><td>=AND(A1&gt;=33,B1&gt;=33)</td><td>TRUE only when all conditions are true.</td></tr><tr><td>OR</td><td>=OR(A1&gt;=33,B1&gt;=33)</td><td>TRUE when at least one condition is true.</td></tr><tr><td>NOT</td><td>=NOT(A1&gt;50)</td><td>Reverses TRUE/FALSE.</td></tr><tr><td>IFS</td><td>=IFS(A1&gt;=80,&quot;A&quot;,A1&gt;=60,&quot;B&quot;,TRUE,&quot;C&quot;)</td><td>Tests multiple conditions in order.</td></tr></table></div>
+<h3>Pass or Fail</h3>
+<p>NameMarksResult</p>
+<p>Asha78=IF(B2&gt;=33,&quot;Pass&quot;,&quot;Fail&quot;)</p>
+<p>Ravi25=IF(B3&gt;=33,&quot;Pass&quot;,&quot;Fail&quot;)</p>
+<p>For multiple subjects, use =IF(AND(B2&gt;=33,C2&gt;=33,D2&gt;=33),&quot;Pass&quot;,&quot;Fail&quot;). This returns Pass only if all three subject marks meet the pass mark.</p>
+<h2>Practical Exercise</h2>
+<li>Create a result sheet with marks in three subjects.</li>
+<li>Use IF to show Pass or Fail.</li>
+<li>Use AND to check whether all subjects are passed.</li>
+<li>Use nested IF or IFS to assign grades.</li>
+<h1>12. Conditional Counting and Summing</h1>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr><tr><td>COUNTIF</td><td>=COUNTIF(B2:B20,&quot;&gt;=33&quot;)</td><td>Counts cells meeting one condition.</td></tr><tr><td>COUNTIFS</td><td>=COUNTIFS(B2:B20,&quot;&gt;=33&quot;,C2:C20,&quot;Pass&quot;)</td><td>Counts rows meeting multiple conditions.</td></tr><tr><td>SUMIF</td><td>=SUMIF(A2:A20,&quot;Food&quot;,B2:B20)</td><td>Adds values matching one condition.</td></tr><tr><td>SUMIFS</td><td>=SUMIFS(C2:C20,A2:A20,&quot;East&quot;,B2:B20,&quot;Pen&quot;)</td><td>Adds values matching multiple conditions.</td></tr><tr><td>AVERAGEIF</td><td>=AVERAGEIF(A2:A20,&quot;Science&quot;,B2:B20)</td><td>Averages values matching one condition.</td></tr><tr><td>AVERAGEIFS</td><td>=AVERAGEIFS(C2:C20,A2:A20,&quot;East&quot;)</td><td>Averages values matching multiple conditions.</td></tr></table></div>
+<p>Criteria can be text, numbers, comparison expressions or cell references. When joining an operator to a cell reference, use a form such as &quot;&gt;=&quot;&amp;E2.</p>
+<h2>Practical Exercise</h2>
+<li>Count students who scored 50 or more.</li>
+<li>Find the total sales for the product Pen.</li>
+<li>Count orders from the East region for the product Book.</li>
+<li>Calculate the average marks for Computer subject.</li>
+<h1>13. Text Functions</h1>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr><tr><td>LEFT</td><td>=LEFT(A2,3)</td><td>Returns characters from the left.</td></tr><tr><td>RIGHT</td><td>=RIGHT(A2,4)</td><td>Returns characters from the right.</td></tr><tr><td>MID</td><td>=MID(A2,2,3)</td><td>Returns characters from the middle.</td></tr><tr><td>LEN</td><td>=LEN(A2)</td><td>Counts characters including spaces.</td></tr><tr><td>TRIM</td><td>=TRIM(A2)</td><td>Removes extra spaces between words, leaving single spaces.</td></tr><tr><td>UPPER</td><td>=UPPER(A2)</td><td>Converts text to uppercase.</td></tr><tr><td>LOWER</td><td>=LOWER(A2)</td><td>Converts text to lowercase.</td></tr><tr><td>PROPER</td><td>=PROPER(A2)</td><td>Capitalises the first letter of each word.</td></tr><tr><td>CONCAT</td><td>=CONCAT(A2,B2)</td><td>Joins text values.</td></tr><tr><td>TEXTJOIN</td><td>=TEXTJOIN(&quot;, &quot;,TRUE,A2:A5)</td><td>Joins text with a delimiter.</td></tr><tr><td>SUBSTITUTE</td><td>=SUBSTITUTE(A2,&quot;old&quot;,&quot;new&quot;)</td><td>Replaces matching text.</td></tr><tr><td>FIND</td><td>=FIND(&quot;a&quot;,A2)</td><td>Finds text position; case-sensitive.</td></tr><tr><td>SEARCH</td><td>=SEARCH(&quot;a&quot;,A2)</td><td>Finds text position; not case-sensitive.</td></tr></table></div>
+<h2>Practical Exercise</h2>
+<li>Convert student names to Proper Case.</li>
+<li>Extract the first three letters of course codes.</li>
+<li>Remove extra spaces from imported names.</li>
+<li>Join first name and last name with a space.</li>
+<li>Count the characters in a cell.</li>
+<h1>14. Date and Time Functions</h1>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr><tr><td>TODAY</td><td>=TODAY()</td><td>Returns the current date.</td></tr><tr><td>NOW</td><td>=NOW()</td><td>Returns current date and time.</td></tr><tr><td>DATE</td><td>=DATE(2026,12,4)</td><td>Creates a date from year, month and day.</td></tr><tr><td>DAY</td><td>=DAY(A2)</td><td>Returns day number.</td></tr><tr><td>MONTH</td><td>=MONTH(A2)</td><td>Returns month number.</td></tr><tr><td>YEAR</td><td>=YEAR(A2)</td><td>Returns year.</td></tr><tr><td>EDATE</td><td>=EDATE(A2,3)</td><td>Adds months to a date.</td></tr><tr><td>EOMONTH</td><td>=EOMONTH(A2,0)</td><td>Returns the last day of the month.</td></tr><tr><td>NETWORKDAYS</td><td>=NETWORKDAYS(A2,B2)</td><td>Counts working days excluding weekends and optional holidays.</td></tr><tr><td>WORKDAY</td><td>=WORKDAY(A2,10)</td><td>Returns a date after a number of working days.</td></tr></table></div>
+<p>Excel stores dates as serial numbers. Use date formatting to display them in a readable form. Date interpretation can depend on regional settings.</p>
+<h2>Practical Exercise</h2>
+<li>Create an attendance sheet with dates.</li>
+<li>Extract month and year from a date.</li>
+<li>Calculate the number of days between two dates by subtracting them.</li>
+<li>Calculate working days between two dates.</li>
+<h1>15. Lookup and Reference Functions</h1>
+<p>Lookup functions search for a value in a range and return related information.</p>
+<h2>VLOOKUP</h2>
+<p>Syntax: =VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup]). Use FALSE for an exact match in most student and inventory lookups.</p>
+<h3>VLOOKUP example</h3>
+<div class='table-wrap'><table><tr><th>Code</th><th>Product</th><th>Price</th></tr><tr><td>Code</td><td>Product</td><td>Price</td></tr><tr><td>P01</td><td>Pen</td><td>10</td></tr><tr><td>P02</td><td>Book</td><td>50</td></tr><tr><td>P03</td><td>Pencil</td><td>5</td></tr></table></div>
+<p>If the code to search is in E2, use =VLOOKUP(E2,A2:C4,3,FALSE) to return the price. VLOOKUP searches in the first column of the selected table and returns a value from a column to its right.</p>
+<h2>XLOOKUP</h2>
+<p>Syntax: =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found]). Example: =XLOOKUP(E2,A2:A4,C2:C4,&quot;Not found&quot;). XLOOKUP can return results from columns on either side of the lookup column and uses exact match by default.</p>
+<h2>Other Lookup Functions</h2>
+<div class='table-wrap'><table><tr><th>Function</th><th>Example</th><th>Use</th></tr><tr><td>INDEX</td><td>=INDEX(B2:B10,3)</td><td>Returns a value at a position.</td></tr><tr><td>MATCH</td><td>=MATCH(&quot;Pen&quot;,A2:A10,0)</td><td>Returns the position of a matching value.</td></tr><tr><td>INDEX + MATCH</td><td>=INDEX(B2:B10,MATCH(E2,A2:A10,0))</td><td>Flexible lookup combination.</td></tr></table></div>
+<h2>Practical Exercise</h2>
+<li>Create a product table with code, name and price.</li>
+<li>Use VLOOKUP to find a product price.</li>
+<li>Use XLOOKUP if available in your Excel version.</li>
+<li>Display Not found when a code does not exist.</li>
+<h1>16. Dynamic Array Functions</h1>
+<p>Dynamic array functions can return multiple results that spill into neighbouring cells. Keep the spill area empty or Excel may show #SPILL!. These functions are available in supported modern Excel versions.</p>
+<div class='table-wrap'><table><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr><tr><td>FILTER</td><td>=FILTER(A2:C20,C2:C20=&quot;Pass&quot;,&quot;No results&quot;)</td><td>Returns rows matching a condition.</td></tr><tr><td>SORT</td><td>=SORT(A2:C20,2,1)</td><td>Sorts an array by a selected column.</td></tr><tr><td>SORTBY</td><td>=SORTBY(A2:C20,C2:C20,-1)</td><td>Sorts by another range.</td></tr><tr><td>UNIQUE</td><td>=UNIQUE(A2:A20)</td><td>Returns distinct values.</td></tr><tr><td>SEQUENCE</td><td>=SEQUENCE(10)</td><td>Generates a sequence of numbers.</td></tr><tr><td>TRANSPOSE</td><td>=TRANSPOSE(A1:C3)</td><td>Changes rows into columns and columns into rows.</td></tr></table></div>
+<h2>Practical Exercise</h2>
+<li>Use UNIQUE to list distinct class names.</li>
+<li>Use FILTER to display students who passed.</li>
+<li>Use SORT to arrange names alphabetically.</li>
+<li>Generate numbers from 1 to 50 using SEQUENCE.</li>
+<h1>17. Sorting and Filtering</h1>
+<p>Sorting arranges data in a chosen order. Filtering displays only records that meet selected conditions.</p>
+<li>Sort text from A to Z or Z to A.</li>
+<li>Sort numbers from smallest to largest or largest to smallest.</li>
+<li>Sort dates from oldest to newest or newest to oldest.</li>
+<li>Use Custom Sort for multiple levels, such as Class and then Student Name.</li>
+<li>Use Filter arrows to show selected values or apply number, text and date conditions.</li>
+<p>Always select the full data table or use an Excel Table before sorting. Sorting only one column can separate values from their related records.</p>
+<h2>Practical Exercise</h2>
+<li>Create a list of 15 students with names, classes and marks.</li>
+<li>Sort students by marks from highest to lowest.</li>
+<li>Filter only Class 9 students.</li>
+<li>Show students whose marks are greater than 60.</li>
+<li>Clear all filters.</li>
+<h1>18. Excel Tables</h1>
+<p>An Excel Table is a structured data range with built-in filtering, formatting and automatic expansion.</p>
+<li>Select the data and press Ctrl + T.</li>
+<li>Confirm that the data has headers, if applicable.</li>
+<li>Use Table Design to rename the table and choose a style.</li>
+<li>New rows added next to the table are usually included automatically.</li>
+<li>Structured references use column names, for example =SUM(Sales[Amount]).</li>
+<p>Tables make data easier to manage and are useful as sources for PivotTables and charts.</p>
+<h2>Practical Exercise</h2>
+<li>Convert a student list into a table.</li>
+<li>Name the table StudentData.</li>
+<li>Add a new student and check whether the table expands.</li>
+<li>Use the table filter to show one class only.</li>
+<h1>19. Conditional Formatting</h1>
+<p>Conditional Formatting changes the appearance of cells automatically when rules are met.</p>
+<div class='table-wrap'><table><tr><th>Rule type</th><th>Example use</th></tr><tr><td>Highlight Cell Rules</td><td>Highlight marks below 33.</td></tr><tr><td>Top/Bottom Rules</td><td>Highlight top 10 marks.</td></tr><tr><td>Data Bars</td><td>Compare sales values visually.</td></tr><tr><td>Colour Scales</td><td>Show low-to-high values using colours.</td></tr><tr><td>Icon Sets</td><td>Display arrows or symbols based on values.</td></tr><tr><td>Formula-based rule</td><td>Highlight an entire row when status is Pending.</td></tr></table></div>
+<p>Example formula for highlighting a row when the status in column D is Pending: =$D2=&quot;Pending&quot;. Apply the rule to the required table range and ensure the row number matches the first row of that range.</p>
+<h2>Practical Exercise</h2>
+<li>Highlight marks below 33 in red.</li>
+<li>Use data bars for monthly sales.</li>
+<li>Highlight duplicate student IDs.</li>
+<li>Create a formula rule to highlight pending fee records.</li>
+<h1>20. Data Validation</h1>
+<p>Data Validation controls what users can enter in a cell. It helps reduce incorrect data.</p>
+<li>Whole number: allow only numbers within a range.</li>
+<li>Decimal: allow decimal values within a range.</li>
+<li>List: create a drop-down list of choices.</li>
+<li>Date or Time: restrict entries to a date or time range.</li>
+<li>Text length: limit the number of characters.</li>
+<li>Custom: use a formula to define a rule.</li>
+<p>Example: To create a drop-down list, select the cells, open Data &gt; Data Validation, choose List and enter values such as Present,Absent,Leave in the Source box.</p>
+<p>A custom rule to allow unique IDs in A2:A100 can be based on =COUNTIF($A$2:$A$100,A2)=1. Apply it to the intended input range.</p>
+<h2>Practical Exercise</h2>
+<li>Create a drop-down list for attendance: Present, Absent and Leave.</li>
+<li>Restrict marks to whole numbers from 0 to 100.</li>
+<li>Set an input message for a phone-number field.</li>
+<li>Create an error alert for invalid marks.</li>
+<h1>21. Charts and Data Visualisation</h1>
+<p>Charts present data visually so that patterns and comparisons are easier to understand.</p>
+<div class='table-wrap'><table><tr><th>Chart</th><th>Best use</th></tr><tr><td>Column</td><td>Compare values across categories.</td></tr><tr><td>Bar</td><td>Compare categories, especially with long labels.</td></tr><tr><td>Line</td><td>Show trends over time.</td></tr><tr><td>Pie</td><td>Show parts of a whole for a small number of categories.</td></tr><tr><td>Doughnut</td><td>Show parts of a whole in a ring.</td></tr><tr><td>Area</td><td>Show trends and magnitude over time.</td></tr><tr><td>Scatter (XY)</td><td>Show relationships between two numerical variables.</td></tr></table></div>
+<h2>Steps to Create a Chart</h2>
+<li>Arrange data with clear headings.</li>
+<li>Select the data range.</li>
+<li>Choose Insert &gt; Recommended Charts or select a chart type.</li>
+<li>Add a chart title and axis titles where useful.</li>
+<li>Format labels, legend and data series.</li>
+<li>Check that the chart communicates the correct message.</li>
+<p>Avoid using too many colours, 3-D effects or too many pie slices. Choose a chart that matches the question you want to answer.</p>
+<h2>Practical Exercise</h2>
+<li>Create a column chart for subject-wise marks.</li>
+<li>Create a line chart for six months of sales.</li>
+<li>Create a bar chart comparing product sales.</li>
+<li>Add a chart title and data labels.</li>
+<h1>22. PivotTables and PivotCharts</h1>
+<p>A PivotTable summarises a large dataset without changing the original data. It can calculate totals, counts, averages and other summaries.</p>
+<h2>Main Areas</h2>
+<div class='table-wrap'><table><tr><th>Area</th><th>Purpose</th></tr><tr><td>Rows</td><td>Groups records vertically, such as Product or Student.</td></tr><tr><td>Columns</td><td>Groups records horizontally, such as Month.</td></tr><tr><td>Values</td><td>Calculates Sum, Count, Average and other summaries.</td></tr><tr><td>Filters</td><td>Filters the whole report.</td></tr></table></div>
+<h2>Creating a PivotTable</h2>
+<li>Keep the source data in a clean table with one header row.</li>
+<li>Click inside the data.</li>
+<li>Choose Insert &gt; PivotTable.</li>
+<li>Choose where to place the PivotTable.</li>
+<li>Drag fields into Rows, Columns, Values and Filters.</li>
+<li>Change Value Field Settings when you need Count or Average instead of Sum.</li>
+<li>Refresh the PivotTable after the source data changes.</li>
+<p>A PivotChart is a chart linked to a PivotTable. Slicers provide clickable filters for PivotTables and supported tables.</p>
+<h2>Practical Exercise</h2>
+<li>Create a sales dataset with Date, Region, Product and Amount.</li>
+<li>Create a PivotTable showing total Amount by Region.</li>
+<li>Add Product to Columns.</li>
+<li>Change Sum of Amount to Average of Amount.</li>
+<li>Insert a PivotChart and a slicer.</li>
+<h1>23. What-If Analysis</h1>
+<p>What-If Analysis helps you understand how changing input values affects a result.</p>
+<div class='table-wrap'><table><tr><th>Tool</th><th>Purpose</th></tr><tr><td>Goal Seek</td><td>Finds the input value needed to reach a target formula result.</td></tr><tr><td>Scenario Manager</td><td>Stores and compares different sets of input values.</td></tr><tr><td>Data Table</td><td>Shows how one or two input variables affect a formula result.</td></tr><tr><td>Solver</td><td>Finds an optimal solution subject to constraints; may need the Solver add-in.</td></tr></table></div>
+<h3>Goal Seek example</h3>
+<div class='table-wrap'><table><tr><th>Item</th><th>Value</th></tr><tr><td>Selling price</td><td>500</td></tr><tr><td>Cost</td><td>350</td></tr><tr><td>Profit formula</td><td>=B1-B2</td></tr></table></div>
+<p>If you want profit to be 200, use Data &gt; What-If Analysis &gt; Goal Seek. Set the profit formula cell to 200 by changing the selling-price cell.</p>
+<h2>Practical Exercise</h2>
+<li>Create a simple profit calculator.</li>
+<li>Use Goal Seek to find the selling price for a target profit.</li>
+<li>Compare Best Case, Normal Case and Worst Case using Scenario Manager.</li>
+<li>Create a two-variable data table if supported by your version.</li>
+<h1>24. Importing, Cleaning and Transforming Data</h1>
+<p>Data may come from CSV files, text files, databases, websites or other workbooks. Power Query is Excel&#x27;s data connection and transformation tool in supported versions.</p>
+<h2>Common Data Cleaning Tasks</h2>
+<li>Remove duplicate records using Data &gt; Remove Duplicates.</li>
+<li>Split combined information using Text to Columns.</li>
+<li>Remove extra spaces with TRIM.</li>
+<li>Standardise text using UPPER, LOWER or PROPER.</li>
+<li>Find and replace inconsistent values.</li>
+<li>Check blank cells, incorrect dates and numbers stored as text.</li>
+<li>Use Flash Fill (Ctrl + E) to recognise and complete patterns.</li>
+<li>Use Power Query to import, filter, split, merge and transform data; refresh the query when the source changes.</li>
+<p>Keep an unchanged copy of important source data. Review the results before deleting or replacing records.</p>
+<h2>Practical Exercise</h2>
+<li>Import a CSV file.</li>
+<li>Remove duplicate student IDs.</li>
+<li>Split full names into separate columns.</li>
+<li>Clean extra spaces in names.</li>
+<li>Use Power Query, if available, to remove blank rows and load the cleaned data.</li>
+<h1>25. Page Layout and Printing</h1>
+<div class='table-wrap'><table><tr><th>Option</th><th>Purpose</th></tr><tr><td>Margins</td><td>Controls blank space around the page.</td></tr><tr><td>Orientation</td><td>Portrait or Landscape.</td></tr><tr><td>Size</td><td>Selects paper size such as A4.</td></tr><tr><td>Print Area</td><td>Defines which cells should print.</td></tr><tr><td>Print Titles</td><td>Repeats selected rows or columns on each printed page.</td></tr><tr><td>Page Breaks</td><td>Controls where pages split.</td></tr><tr><td>Scaling</td><td>Fits content to a selected number of pages.</td></tr><tr><td>Header/Footer</td><td>Adds page numbers, dates or titles.</td></tr></table></div>
+<li>Select the required range and set Print Area if needed.</li>
+<li>Open Page Layout and choose paper size and orientation.</li>
+<li>Set margins and scaling.</li>
+<li>Use Print Preview to inspect every page.</li>
+<li>Choose the printer or Microsoft Print to PDF and print/export.</li>
+<h2>Practical Exercise</h2>
+<li>Prepare a one-page student mark sheet.</li>
+<li>Set paper size to A4.</li>
+<li>Use Landscape orientation for a wide table.</li>
+<li>Repeat the heading row on each printed page.</li>
+<li>Check the result in Print Preview.</li>
+<h1>26. Protection and Collaboration</h1>
+<p>Excel provides options to protect worksheets, workbook structure and files. Protection helps prevent accidental changes; it is not a substitute for secure encryption or access control.</p>
+<div class='table-wrap'><table><tr><th>Protection type</th><th>Purpose</th></tr><tr><td>Protect Sheet</td><td>Restricts selected actions on a worksheet.</td></tr><tr><td>Protect Workbook Structure</td><td>Restricts adding, deleting, moving or renaming sheets.</td></tr><tr><td>Encrypt with Password</td><td>Requires a password to open the file.</td></tr><tr><td>Allow Edit Ranges</td><td>Allows specified ranges to be edited under supported settings.</td></tr></table></div>
+<p>For collaboration, save the workbook to OneDrive or SharePoint and use supported sharing/co-authoring features. Review access permissions before sharing.</p>
+<h2>Practical Exercise</h2>
+<li>Protect a worksheet after unlocking the cells users may edit.</li>
+<li>Protect workbook structure.</li>
+<li>Save a copy before testing protection settings.</li>
+<li>Share a practice workbook with a trusted classmate if your account supports it.</li>
+<h1>27. Macros and VBA Basics</h1>
+<p>A macro records or runs a set of actions to automate repeated work. VBA (Visual Basic for Applications) is the programming language used to write many Excel macros.</p>
+<h2>Recording a Macro</h2>
+<li>Enable the Developer tab if it is not visible.</li>
+<li>Choose Record Macro.</li>
+<li>Give the macro a meaningful name; avoid spaces in the macro name.</li>
+<li>Perform the actions to record.</li>
+<li>Choose Stop Recording.</li>
+<li>Run the macro from the Macros list or assign it to a button.</li>
+<p>Macro-enabled workbooks use the .xlsm format. Only enable macros from trusted sources because malicious macros can harm files or systems.</p>
+<h2>Simple VBA Example</h2>
+<p>Sub ShowMessage()
+    MsgBox &quot;Welcome to Excel&quot;
+End Sub</p>
+<p>This macro displays a message box. To try it, open the VBA editor with Alt + F11, insert a Module, type the code and run it in a trusted practice workbook.</p>
+<h2>Practical Exercise</h2>
+<li>Record a macro that formats a heading.</li>
+<li>Save the workbook as .xlsm.</li>
+<li>Create and run the ShowMessage macro.</li>
+<li>Add a button to run a macro, if the Developer tools are available.</li>
+<h1>28. Error Messages and Troubleshooting</h1>
+<div class='table-wrap'><table><tr><th>Error</th><th>Meaning / common cause</th><th>Possible solution</th></tr><tr><td>#####</td><td>Column is too narrow or a negative date/time cannot display.</td><td>Widen the column or check date/time values.</td></tr><tr><td>#DIV/0!</td><td>A formula divides by zero or a blank cell.</td><td>Check the denominator.</td></tr><tr><td>#N/A</td><td>A lookup value is not found or is unavailable.</td><td>Check spelling, ranges and match settings.</td></tr><tr><td>#NAME?</td><td>Excel does not recognise a function or name.</td><td>Check spelling, quotation marks and defined names.</td></tr><tr><td>#VALUE!</td><td>Wrong type of value used in a formula.</td><td>Check text, numbers and function arguments.</td></tr><tr><td>#REF!</td><td>A formula refers to a deleted or invalid cell.</td><td>Repair the cell reference.</td></tr><tr><td>#NUM!</td><td>Invalid numeric value or calculation.</td><td>Check inputs and function limits.</td></tr><tr><td>#NULL!</td><td>Incorrect range intersection operator or range reference.</td><td>Check range separators and references.</td></tr><tr><td>#SPILL!</td><td>A dynamic array cannot place results in the spill area.</td><td>Clear obstructing cells.</td></tr><tr><td>Circular Reference</td><td>A formula refers to itself directly or indirectly.</td><td>Review formula dependencies.</td></tr></table></div>
+<p>IFERROR can display a friendly message when a formula returns an error. Example: =IFERROR(A2/B2,&quot;Check value&quot;). Do not use IFERROR to hide errors without investigating their cause.</p>
+<h2>Practical Exercise</h2>
+<li>Create one example of a division-by-zero error and correct it.</li>
+<li>Use IFERROR with a division formula.</li>
+<li>Create a lookup that returns Not found for a missing code.</li>
+<li>Investigate a #REF! error in a practice formula.</li>
+<h1>29. Keyboard Shortcut Keys</h1>
+<div class='table-wrap'><table><tr><th>Shortcut (Windows)</th><th>Action</th></tr><tr><td>Ctrl + N</td><td>New workbook</td></tr><tr><td>Ctrl + O</td><td>Open workbook</td></tr><tr><td>Ctrl + S</td><td>Save workbook</td></tr><tr><td>F12</td><td>Save As</td></tr><tr><td>Ctrl + P</td><td>Print</td></tr><tr><td>Ctrl + W</td><td>Close workbook</td></tr><tr><td>Ctrl + C / Ctrl + X / Ctrl + V</td><td>Copy / Cut / Paste</td></tr><tr><td>Ctrl + Z / Ctrl + Y</td><td>Undo / Redo</td></tr><tr><td>Ctrl + F / Ctrl + H</td><td>Find / Replace</td></tr><tr><td>Ctrl + A</td><td>Select current region or worksheet content</td></tr><tr><td>Ctrl + B / Ctrl + I / Ctrl + U</td><td>Bold / Italic / Underline</td></tr><tr><td>Ctrl + 1</td><td>Format Cells dialog</td></tr><tr><td>Alt + =</td><td>AutoSum</td></tr><tr><td>F2</td><td>Edit active cell</td></tr><tr><td>F4</td><td>Repeat action or cycle reference types while editing a formula</td></tr><tr><td>Ctrl + ;</td><td>Insert current date</td></tr><tr><td>Ctrl + Shift + ;</td><td>Insert current time</td></tr><tr><td>Alt + Enter</td><td>New line within a cell</td></tr><tr><td>Ctrl + T</td><td>Create Table</td></tr><tr><td>Ctrl + Shift + L</td><td>Toggle filters</td></tr><tr><td>Ctrl + E</td><td>Flash Fill</td></tr><tr><td>Ctrl + Space</td><td>Select column</td></tr><tr><td>Shift + Space</td><td>Select row</td></tr><tr><td>Ctrl + Arrow Key</td><td>Move to edge of data region</td></tr><tr><td>Ctrl + Shift + Arrow Key</td><td>Select to edge of data region</td></tr><tr><td>Ctrl + Home</td><td>Go to cell A1</td></tr><tr><td>Ctrl + End</td><td>Go to last used cell</td></tr><tr><td>Ctrl + Page Up / Page Down</td><td>Move between worksheets</td></tr><tr><td>Shift + F11</td><td>Insert new worksheet</td></tr><tr><td>Alt + F1</td><td>Create embedded chart</td></tr><tr><td>F7</td><td>Spelling check</td></tr><tr><td>Esc</td><td>Cancel an entry or close a menu</td></tr></table></div>
+<p>Shortcut behaviour can vary by keyboard layout, operating system and Excel version. On some laptops, you may need the Fn key for function keys.</p>
+<h1>30. Practical Projects</h1>
+<h2>Project 1: Student Mark Sheet</h2>
+<div class='table-wrap'><table><tr><th>Roll No</th><th>Name</th><th>English</th><th>Maths</th><th>Computer</th><th>Total</th><th>Average</th><th>Result</th></tr><tr><td>1</td><td>Asha</td><td>78</td><td>85</td><td>90</td><td>=SUM(C2:E2)</td><td>=AVERAGE(C2:E2)</td><td>=IF(AND(C2&gt;=33,D2&gt;=33,E2&gt;=33),&quot;Pass&quot;,&quot;Fail&quot;)</td></tr><tr><td>2</td><td>Ravi</td><td>45</td><td>30</td><td>65</td><td>=SUM(C3:E3)</td><td>=AVERAGE(C3:E3)</td><td>=IF(AND(C3&gt;=33,D3&gt;=33,E3&gt;=33),&quot;Pass&quot;,&quot;Fail&quot;)</td></tr><tr><td>3</td><td>Mina</td><td>92</td><td>88</td><td>95</td><td>=SUM(C4:E4)</td><td>=AVERAGE(C4:E4)</td><td>=IF(AND(C4&gt;=33,D4&gt;=33,E4&gt;=33),&quot;Pass&quot;,&quot;Fail&quot;)</td></tr></table></div>
+<li>Add Percentage and Grade columns.</li>
+<li>Apply conditional formatting to marks below 33.</li>
+<li>Sort by Total from highest to lowest.</li>
+<li>Create a column chart of student totals.</li>
+<li>Set the print area and export as PDF.</li>
+<h2>Project 2: Monthly Household Budget</h2>
+<div class='table-wrap'><table><tr><th>Category</th><th>Budget</th><th>Actual</th><th>Difference</th></tr><tr><td>Food</td><td>5000</td><td>4700</td><td>=B2-C2</td></tr><tr><td>Travel</td><td>2000</td><td>2200</td><td>=B3-C3</td></tr><tr><td>Electricity</td><td>1500</td><td>1300</td><td>=B4-C4</td></tr><tr><td>Education</td><td>3000</td><td>2800</td><td>=B5-C5</td></tr></table></div>
+<li>Calculate total Budget, Actual and Difference.</li>
+<li>Use conditional formatting to highlight overspending.</li>
+<li>Create a doughnut chart for Actual expenses.</li>
+<h2>Project 3: Shop Sales Report</h2>
+<div class='table-wrap'><table><tr><th>Date</th><th>Region</th><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Sales</th></tr><tr><td>01-Dec-2026</td><td>East</td><td>Pen</td><td>10</td><td>10</td><td>=D2*E2</td></tr><tr><td>02-Dec-2026</td><td>West</td><td>Book</td><td>5</td><td>50</td><td>=D3*E3</td></tr><tr><td>03-Dec-2026</td><td>East</td><td>Pencil</td><td>20</td><td>5</td><td>=D4*E4</td></tr></table></div>
+<li>Convert the data into an Excel Table.</li>
+<li>Use SUMIF to calculate sales by region.</li>
+<li>Use a PivotTable to summarise sales by product.</li>
+<li>Create a monthly sales chart.</li>
+<h2>Project 4: Attendance Register</h2>
+<li>Create columns for Roll No, Student Name and dates.</li>
+<li>Use Data Validation for Present, Absent and Leave.</li>
+<li>Count attendance days with COUNTIF.</li>
+<li>Calculate attendance percentage.</li>
+<li>Highlight students with attendance below a chosen percentage.</li>
+<h2>Project 5: Employee Salary Sheet</h2>
+<li>Create Employee ID, Name, Basic Salary, Allowances, Deductions and Net Salary.</li>
+<li>Calculate Gross Salary = Basic Salary + Allowances.</li>
+<li>Calculate Net Salary = Gross Salary - Deductions.</li>
+<li>Use appropriate Currency formatting.</li>
+<li>Create a summary of total payroll and average net salary.</li>
+<h2>Project 6: Inventory Management</h2>
+<li>Create Item Code, Item Name, Opening Stock, Purchased, Sold and Closing Stock.</li>
+<li>Calculate Closing Stock = Opening Stock + Purchased - Sold.</li>
+<li>Use conditional formatting to highlight low stock.</li>
+<li>Use Data Validation for item categories.</li>
+<li>Use XLOOKUP or VLOOKUP to find item details by code.</li>
+<h1>31. Revision Questions and Answer Key</h1>
+<h2>A. Short Answer Questions</h2>
+<p>1. What is Microsoft Excel?</p>
+<p>2. What is a workbook?</p>
+<p>3. What is a worksheet?</p>
+<p>4. Define cell and cell address.</p>
+<p>5. What is a formula?</p>
+<p>6. What is a function?</p>
+<p>7. Write the syntax of SUM.</p>
+<p>8. What is the difference between COUNT and COUNTA?</p>
+<p>9. What is an absolute cell reference?</p>
+<p>10. What is the use of IF function?</p>
+<p>11. What is sorting?</p>
+<p>12. What is filtering?</p>
+<p>13. What is an Excel Table?</p>
+<p>14. What is Conditional Formatting?</p>
+<p>15. What is Data Validation?</p>
+<p>16. What is a PivotTable?</p>
+<p>17. What is a chart?</p>
+<p>18. What is Power Query?</p>
+<p>19. What is a macro?</p>
+<p>20. What is the use of IFERROR?</p>
+<h2>B. Practical / Formula Questions</h2>
+<p>1. Write a formula to add cells A1 to A10.</p>
+<p>2. Write a formula to calculate the average of B2:B20.</p>
+<p>3. Write a formula to find the highest mark in C2:C30.</p>
+<p>4. Write a formula to show Pass if D2 is 33 or more, otherwise Fail.</p>
+<p>5. Count the number of cells containing the word Present in B2:B40.</p>
+<p>6. Add sales in C2:C100 where region in A2:A100 is East.</p>
+<p>7. Join first name in A2 and last name in B2 with a space.</p>
+<p>8. Find the price for a product code in E2 using VLOOKUP, where the table is A2:C20 and price is in the third column.</p>
+<p>9. Write an IFERROR formula for A2 divided by B2.</p>
+<p>10. Write a formula to return today&#x27;s date.</p>
+<h2>C. Answer Key</h2>
+<div class='table-wrap'><table><tr><th>Question</th><th>Answer</th></tr><tr><td>1</td><td>=SUM(A1:A10)</td></tr><tr><td>2</td><td>=AVERAGE(B2:B20)</td></tr><tr><td>3</td><td>=MAX(C2:C30)</td></tr><tr><td>4</td><td>=IF(D2&gt;=33,&quot;Pass&quot;,&quot;Fail&quot;)</td></tr><tr><td>5</td><td>=COUNTIF(B2:B40,&quot;Present&quot;)</td></tr><tr><td>6</td><td>=SUMIF(A2:A100,&quot;East&quot;,C2:C100)</td></tr><tr><td>7</td><td>=A2&amp;&quot; &quot;&amp;B2</td></tr><tr><td>8</td><td>=VLOOKUP(E2,A2:C20,3,FALSE)</td></tr><tr><td>9</td><td>=IFERROR(A2/B2,&quot;Check value&quot;)</td></tr><tr><td>10</td><td>=TODAY()</td></tr></table></div>
+<h1>Glossary of Important Terms</h1>
+<div class='table-wrap'><table><tr><th>Term</th><th>Simple meaning</th></tr><tr><td>Active Cell</td><td>The currently selected cell.</td></tr><tr><td>Argument</td><td>A value or reference supplied to a function.</td></tr><tr><td>Cell Reference</td><td>The address of a cell used in a formula.</td></tr><tr><td>Criteria</td><td>A condition used to select or calculate data.</td></tr><tr><td>Dataset</td><td>A collection of related data.</td></tr><tr><td>Filter</td><td>A tool to display only selected records.</td></tr><tr><td>Formula Bar</td><td>Area used to view or edit cell content.</td></tr><tr><td>Function</td><td>A predefined formula in Excel.</td></tr><tr><td>PivotTable</td><td>A tool to summarise and analyse data.</td></tr><tr><td>Range</td><td>A group of selected cells.</td></tr><tr><td>Ribbon</td><td>The command area at the top of Excel.</td></tr><tr><td>Workbook</td><td>An Excel file.</td></tr><tr><td>Worksheet</td><td>A spreadsheet inside a workbook.</td></tr></table></div>
+<h1>Final Study Advice</h1>
+<li>Practise for at least 20–30 minutes every day.</li>
+<li>Learn what each formula does before memorising its syntax.</li>
+<li>Use realistic datasets such as student marks, attendance, shop sales and monthly budgets.</li>
+<li>Check formulas by calculating a small example manually.</li>
+<li>Keep a backup copy of important workbooks.</li>
+<li>Explore the Help feature in Excel when you need details about a function.</li>
+<p>End of Notes — Microsoft Excel Complete Basic to Advanced</p></section></main></div>
+<footer>ECE KALPANI BAZAR • Microsoft Excel Study Material</footer>
+<script>
+const main=document.getElementById('notes'),toc=document.getElementById('toc');
+main.querySelectorAll('h1').forEach((h,i)=>{if(h.classList.contains('cover-title'))return;const id='chapter-'+(i+1);h.id=id;const a=document.createElement('a');a.href='#'+id;a.textContent=h.textContent;toc.appendChild(a);});
+</script></body></html>
