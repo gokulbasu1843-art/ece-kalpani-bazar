@@ -211,6 +211,7 @@
       <div class="notes-grid">
         <div class="note-card"><div class="note-icon">📘</div><h3>Computer Fundamentals</h3><p>Note ID: CF101</p><button class="view-btn" type="button" onclick="openNote('CF101')">View Notes</button></div>
         <div class="note-card"><div class="note-icon">📗</div><h3>Excel Notes</h3><p>Note ID: EX202</p><button class="view-btn" type="button" onclick="openNote('EX202')">View Notes</button></div>
+      <div class="note-card"><div class="note-icon">📗</div><h3>C Language Notes</h3><p>Note ID: CL204</p><button class="view-btn" type="button" onclick="openNote('CL204')">View Notes</button></div>
       </div>
     </section>
     </div>
@@ -319,7 +320,7 @@
 
     function checkNote() {
       const enteredId = $("noteInput").value.trim().toUpperCase();
-      const allowedNotes = { CF101: "notes/cf101.html", EX202: "notes/ex202.html" };
+      const allowedNotes = { CF101: "notes/cf101.html", EX202: "notes/ex202.html" , CL204: "notes/cl204.html" };
       if (!localStorage.getItem("studentEmail")) {
         closeNoteBox();
         openLogin();
