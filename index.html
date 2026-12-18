@@ -211,6 +211,7 @@
       <div class="notes-grid">
         <div class="note-card"><div class="note-icon">📘</div><h3>Computer Fundamentals</h3><p>Note ID: CF101</p><button class="view-btn" type="button" onclick="openNote('CF101')">View Notes</button></div>
         <div class="note-card"><div class="note-icon">📗</div><h3>Excel Notes</h3><p>Note ID: EX202</p><button class="view-btn" type="button" onclick="openNote('EX202')">View Notes</button></div>
+      <div class="note-card"><div class="note-icon">📗</div><h3>C Language Notes</h3><p>Note ID: CL204</p><button class="view-btn" type="button" onclick="openNote('CL204')">View Notes</button></div>
       </div>
     </section>
     </div>
@@ -319,7 +320,7 @@
 
     function checkNote() {
       const enteredId = $("noteInput").value.trim().toUpperCase();
-      const allowedNotes = { CF101: "notes/cf101.html", EX202: "notes/ex202.html" };
+      const allowedNotes = window.eceAllowedNotes || { CF101: "notes/cf101.html", EX202: "notes/ex202.html", CL204: "notes/cl204.html" };
       if (!localStorage.getItem("studentEmail")) {
         closeNoteBox();
         openLogin();
@@ -450,5 +451,26 @@
       }
     };
   </script>
+
+<script>
+// Load editable content saved by the ECE administrator.
+(async function loadManagedWebsiteContent(){
+  const putText=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value};
+  try{
+    const response=await fetch('/api/site'); if(!response.ok)return; const data=await response.json();
+    if(data.notice)putText('.notice-text',data.notice);
+    if(data.heroTitle)putText('.hero-text h1',data.heroTitle);
+    if(data.heroText)putText('.hero-text p',data.heroText);
+    if(data.heroImage){const img=document.querySelector('.hero-images img');if(img)img.src=data.heroImage;}
+    if(Array.isArray(data.courses)){const box=document.querySelector('.course-list');if(box){box.replaceChildren(...data.courses.map(name=>{const h=document.createElement('h3');h.textContent=name;return h;}));}}
+    if(Array.isArray(data.gallery)){const box=document.querySelector('.gallery-grid');if(box){box.replaceChildren(...data.gallery.map(item=>{const card=document.createElement('div');card.className='gallery-card';if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title||'ECE gallery';img.loading='lazy';img.style.cssText='width:100%;height:120px;object-fit:cover;border-radius:9px';card.append(img);}else{const ph=document.createElement('div');ph.className='gallery-placeholder';ph.textContent='▧';card.append(ph);}const h=document.createElement('h3');h.textContent=item.title||'ECE';card.append(h);return card;}));}}
+    if(Array.isArray(data.notes)){const box=document.querySelector('.notes-grid');if(box){window.eceAllowedNotes={};box.replaceChildren(...data.notes.map(item=>{window.eceAllowedNotes[String(item.id||'').toUpperCase()]=item.url;const card=document.createElement('div');card.className='note-card';const h=document.createElement('h3');h.textContent=item.title||'Study Notes';const p=document.createElement('p');p.textContent='Note ID: '+(item.id||'');const b=document.createElement('button');b.className='view-btn';b.type='button';b.textContent='View Notes';b.addEventListener('click',()=>openNote(String(item.id||'').toUpperCase()));card.append(h,p,b);return card;}));}}
+    if(Array.isArray(data.contacts)){const box=document.querySelector('.contact-links');if(box){box.replaceChildren(...data.contacts.map(phone=>{const a=document.createElement('a');a.href='tel:'+String(phone).replace(/[^+0-9]/g,'');a.textContent='📞 '+phone;return a;}));}}
+    if(data.whatsapp){const wa=document.querySelector('.whatsapp');if(wa)wa.href='https://wa.me/'+String(data.whatsapp).replace(/[^0-9]/g,'');}
+    if(data.footer)putText('footer',data.footer);
+  }catch(error){console.warn('Managed website content unavailable:',error);}
+})();
+</script>
+
 </body>
 </html>
