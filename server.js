@@ -109,6 +109,59 @@ app.delete('/api/admin/students/:id',requireAdmin,async(req,res)=>{
  catch(e){res.status(400).json({message:'Invalid student ID'});}
 });
 
+
+const admissionApplicationSchema = new mongoose.Schema({
+  fullName:{type:String,required:true,trim:true,maxlength:100},
+  dateOfBirth:{type:Date,required:true},
+  gender:{type:String,enum:['Male','Female','Other'],required:true},
+  guardianName:{type:String,required:true,trim:true,maxlength:100},
+  phone:{type:String,required:true,trim:true,maxlength:20},
+  whatsapp:{type:String,default:'',trim:true,maxlength:20},
+  email:{type:String,default:'',trim:true,lowercase:true,maxlength:120},
+  address:{type:String,required:true,trim:true,maxlength:500},
+  qualification:{type:String,required:true,trim:true,maxlength:120},
+  course:{type:String,required:true,trim:true,maxlength:100},
+  batchPreference:{type:String,default:'Any',trim:true},
+  status:{type:String,enum:['New','Contacted','Admitted','Rejected'],default:'New'}
+},{timestamps:true});
+const AdmissionApplication = mongoose.models.ECEAdmissionApplication || mongoose.model('ECEAdmissionApplication',admissionApplicationSchema);
+
+// Public admission form submission. Applications are reviewed by the institute admin.
+app.post('/api/admissions',async(req,res)=>{
+  try {
+    const b=req.body||{};
+    const fullName=String(b.fullName||'').trim();
+    const phone=String(b.phone||'').trim();
+    const course=String(b.course||'').trim();
+    const guardianName=String(b.guardianName||'').trim();
+    const address=String(b.address||'').trim();
+    const qualification=String(b.qualification||'').trim();
+    if(!fullName||!phone||!course||!guardianName||!address||!qualification||!b.dateOfBirth||!b.gender)
+      return res.status(400).json({success:false,message:'Please complete all required fields.'});
+    if(!/^[+\d][\d\s-]{7,18}$/.test(phone)) return res.status(400).json({success:false,message:'Enter a valid mobile number.'});
+    if(b.email && !/^\S+@\S+\.\S+$/.test(String(b.email))) return res.status(400).json({success:false,message:'Enter a valid email address.'});
+    const row=await AdmissionApplication.create({fullName,dateOfBirth:b.dateOfBirth,gender:b.gender,guardianName,phone,whatsapp:b.whatsapp||'',email:b.email||'',address,qualification,course,batchPreference:b.batchPreference||'Any'});
+    res.status(201).json({success:true,message:'Your admission application has been submitted. ECE Computer Center will contact you soon.',applicationId:row._id});
+  } catch(e){res.status(400).json({success:false,message:e.message});}
+});
+app.get('/api/admin/admission-applications',requireAdmin,async(req,res)=>{
+  try {res.json(await AdmissionApplication.find().sort({createdAt:-1}).lean());}
+  catch(e){res.status(500).json({message:'Could not load admission applications'});}
+});
+app.put('/api/admin/admission-applications/:id',requireAdmin,async(req,res)=>{
+  try {
+    const status=String(req.body.status||'');
+    if(!['New','Contacted','Admitted','Rejected'].includes(status)) return res.status(400).json({message:'Invalid application status.'});
+    const row=await AdmissionApplication.findByIdAndUpdate(req.params.id,{status},{new:true,runValidators:true});
+    if(!row)return res.status(404).json({message:'Application not found'});
+    res.json(row);
+  } catch(e){res.status(400).json({message:'Invalid application ID'});}
+});
+app.delete('/api/admin/admission-applications/:id',requireAdmin,async(req,res)=>{
+  try {const row=await AdmissionApplication.findByIdAndDelete(req.params.id);if(!row)return res.status(404).json({message:'Application not found'});res.json({success:true});}
+  catch(e){res.status(400).json({message:'Invalid application ID'});}
+});
+
 const noticeSchema = new mongoose.Schema({
   title:{type:String,required:true,trim:true},
   category:{type:String,enum:['Holiday','Examination'],required:true},
@@ -158,5 +211,25 @@ app.delete('/api/admin/notices/:id',requireAdmin,async(req,res)=>{
 
 app.get('/health',(req,res)=>res.json({ok:true}));
 const PORT=process.env.PORT||3000;
-if(MONGODB_URI) mongoose.connect(MONGODB_URI).then(()=>console.log('MongoDB connected')).catch(e=>console.error('MongoDB connection failed:',e.message));
-app.listen(PORT,()=>console.log(`ECE website running on ${PORT}`));
+
+// Start accepting requests only after MongoDB is reachable. This prevents
+// Mongoose from silently buffering notice writes while the database is offline.
+async function startServer(){
+  if(!MONGODB_URI){
+    console.error('Startup blocked: MONGODB_URI is missing. Add the MongoDB Atlas connection string in Render Environment.');
+    process.exit(1);
+  }
+  try {
+    await mongoose.connect(MONGODB_URI, {
+      serverSelectionTimeoutMS: 15000,
+      connectTimeoutMS: 15000
+    });
+    console.log(`MongoDB connected: ${mongoose.connection.name}`);
+    app.listen(PORT,()=>console.log(`ECE website running on ${PORT}`));
+  } catch(error) {
+    console.error('MongoDB connection failed. Check MONGODB_URI, Atlas database user/password, and Atlas Network Access allowlist.');
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+startServer();
