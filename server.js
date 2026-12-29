@@ -108,6 +108,54 @@ app.delete('/api/admin/students/:id',requireAdmin,async(req,res)=>{
  try {const result=await User.findByIdAndDelete(req.params.id);if(!result)return res.status(404).json({message:'Student not found'});res.json({success:true});}
  catch(e){res.status(400).json({message:'Invalid student ID'});}
 });
+
+const noticeSchema = new mongoose.Schema({
+  title:{type:String,required:true,trim:true},
+  category:{type:String,enum:['Holiday','Examination'],required:true},
+  description:{type:String,required:true,trim:true},
+  issueDate:{type:Date,default:Date.now},
+  eventDate:{type:Date,default:null},
+  pdfUrl:{type:String,default:''},
+  published:{type:Boolean,default:true}
+},{timestamps:true});
+const Notice = mongoose.models.ECENotice || mongoose.model('ECENotice',noticeSchema);
+
+app.get('/api/notices',async(req,res)=>{
+  try {
+    const rows=await Notice.find({published:true}).sort({issueDate:-1,createdAt:-1}).lean();
+    res.json(rows);
+  } catch(e){res.status(500).json({message:'Could not load notices'});}
+});
+app.get('/api/admin/notices',requireAdmin,async(req,res)=>{
+  try {res.json(await Notice.find().sort({createdAt:-1}).lean());}
+  catch(e){res.status(500).json({message:'Could not load notices'});}
+});
+app.post('/api/admin/notices',requireAdmin,async(req,res)=>{
+  try {
+    const b=req.body||{};
+    if(!String(b.title||'').trim()||!['Holiday','Examination'].includes(b.category)||!String(b.description||'').trim())
+      return res.status(400).json({message:'Title, category and description are required.'});
+    if(b.pdfUrl && !/^https?:\/\//i.test(String(b.pdfUrl))) return res.status(400).json({message:'PDF URL must begin with http:// or https://'});
+    const row=await Notice.create({title:b.title,category:b.category,description:b.description,issueDate:b.issueDate||Date.now(),eventDate:b.eventDate||null,pdfUrl:b.pdfUrl||'',published:b.published!==false});
+    res.status(201).json(row);
+  } catch(e){res.status(400).json({message:e.message});}
+});
+app.put('/api/admin/notices/:id',requireAdmin,async(req,res)=>{
+  try {
+    const b=req.body||{};
+    if(!String(b.title||'').trim()||!['Holiday','Examination'].includes(b.category)||!String(b.description||'').trim())
+      return res.status(400).json({message:'Title, category and description are required.'});
+    if(b.pdfUrl && !/^https?:\/\//i.test(String(b.pdfUrl))) return res.status(400).json({message:'PDF URL must begin with http:// or https://'});
+    const row=await Notice.findByIdAndUpdate(req.params.id,{title:b.title,category:b.category,description:b.description,issueDate:b.issueDate||Date.now(),eventDate:b.eventDate||null,pdfUrl:b.pdfUrl||'',published:b.published!==false},{new:true,runValidators:true});
+    if(!row)return res.status(404).json({message:'Notice not found'});
+    res.json(row);
+  } catch(e){res.status(400).json({message:e.message});}
+});
+app.delete('/api/admin/notices/:id',requireAdmin,async(req,res)=>{
+  try {const row=await Notice.findByIdAndDelete(req.params.id);if(!row)return res.status(404).json({message:'Notice not found'});res.json({success:true});}
+  catch(e){res.status(400).json({message:'Invalid notice ID'});}
+});
+
 app.get('/health',(req,res)=>res.json({ok:true}));
 const PORT=process.env.PORT||3000;
 if(MONGODB_URI) mongoose.connect(MONGODB_URI).then(()=>console.log('MongoDB connected')).catch(e=>console.error('MongoDB connection failed:',e.message));
