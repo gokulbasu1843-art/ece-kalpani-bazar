@@ -124,6 +124,10 @@
     .notice-list{display:grid;grid-template-columns:1fr;gap:12px;margin:12px auto 0;max-width:850px}
     .notice-card{background:#fff;border:1px solid #d8e3f2;border-radius:14px;padding:15px 17px;box-shadow:0 3px 12px #10264d0b}
     .notice-card .notice-description{margin-top:8px}
+    .notice-details{display:none;margin-top:10px}.notice-card.is-open .notice-details{display:block}
+    .notice-toggle{margin-top:10px;padding:9px 13px;border:0;border-radius:9px;background:#e7f0ff;color:#0756d9;font-weight:800;cursor:pointer}
+    .admission-form-section[hidden]{display:none!important}
+    .admission-open-btn{margin:12px auto 0;display:block}
     .notice-card .notice-download{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;border-radius:9px;background:#0756d9;color:#fff;text-decoration:none;font-weight:700;font-size:13px}
     .notice-card .notice-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;font-size:12px;color:#64748b}
     .notice-tag{display:inline-block;border-radius:30px;padding:4px 9px;background:#e7f0ff;color:#0756d9;font-weight:800}
@@ -156,7 +160,7 @@
     <div class="logo">ECE Kalpani Bazar</div>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#admission-form">Admission</a><a href="#notices">Notices</a><a href="#courses">Courses</a>
+      <a href="#admission-form" onclick="showAdmissionForm(event)">Admission</a><a href="#notices">Notices</a><a href="#courses">Courses</a>
       <a href="#gallery">Gallery</a>
       <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
@@ -168,7 +172,7 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" onclick="closeMenu()">🏠 Home</a>
-    <a href="#admission-form" onclick="closeMenu()">📝 Admission Form</a>
+    <a href="#admission-form" onclick="closeMenu();showAdmissionForm(event)">📝 Admission Form</a>
     <a href="#notices" onclick="closeMenu()">📢 Notices</a><a href="#courses" onclick="closeMenu()">💻 Courses</a>
     <a href="#gallery" onclick="closeMenu()">📸 Gallery</a>
     <a href="#notes" onclick="closeMenu()">📚 Notes</a>
@@ -187,7 +191,7 @@
         <span>🎓 Welcome to ECE Computer Center</span>
         <h1>Learn Computer Skills For Your Bright Future 💻</h1>
         <p>PGDCA | ADCA | DCA | Advanced Excel | Tally Prime | Professional Computer Training</p>
-        <button class="btn" type="button" onclick="document.getElementById('admission-form').scrollIntoView({behavior:'smooth'})">Apply for Admission</button>
+        <button class="btn" type="button" onclick="showAdmissionForm()">Apply for Admission</button>
       </div>
       <div class="hero-images">
         <img src="images/lab.jpg" alt="ECE Computer Center computer lab">
@@ -223,9 +227,10 @@
       </div>
     </section>
 
-    <section class="admission-form-section" id="admission-form">
+    <section class="admission-form-section" id="admission-form" hidden>
       <h2 class="title">📝 Online Admission Form</h2>
       <p class="subtitle">Fill in your details. Our team will contact you to complete the admission.</p>
+      <button class="notice-toggle admission-open-btn" type="button" onclick="hideAdmissionForm()">✕ Close Admission Form</button>
       <div class="admission-form-wrap">
         <form id="onlineAdmissionForm" onsubmit="submitAdmissionApplication(event)">
           <div class="admission-form-grid">
@@ -538,6 +543,25 @@
 
 
 <script>
+function showAdmissionForm(event){
+  if(event) event.preventDefault();
+  const section=document.getElementById('admission-form');
+  if(!section)return;
+  section.hidden=false;
+  section.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function hideAdmissionForm(){
+  const section=document.getElementById('admission-form');
+  if(section){section.hidden=true;document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function toggleNotice(index,button){
+  const card=document.getElementById('notice-card-'+index);
+  if(!card)return;
+  const open=card.classList.toggle('is-open');
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'Hide Notice ↑':'View Notice ↓';
+}
+
 async function submitAdmissionApplication(event){
   event.preventDefault();
   const form=document.getElementById('onlineAdmissionForm'),btn=document.getElementById('admissionSubmitBtn'),msg=document.getElementById('admissionFormMessage');
@@ -558,7 +582,7 @@ async function submitAdmissionApplication(event){
   const r=await fetch('/api/notices'); if(!r.ok)throw Error('Unable to load notices');
   const rows=await r.json();
   if(!rows.length){box.innerHTML='<div class="notice-empty">No notices published at the moment.</div>';return;}
-  box.innerHTML=rows.map(n=>`<article class="notice-card"><div class="notice-meta"><span class="notice-tag ${n.category==='Holiday'?'holiday':''}">${esc(n.category)}</span><span>Issued: ${n.issueDate?new Date(n.issueDate).toLocaleDateString('en-IN'):'—'}</span></div><h3>${esc(n.title)}</h3><p class="notice-description">${esc(n.description)}</p>${n.eventDate?`<p><b>${n.category==='Examination'?'Exam date':'Holiday start date'}:</b> ${new Date(n.eventDate).toLocaleDateString('en-IN')}</p>`:''}${n.pdfUrl?`<a class="notice-download" href="${esc(n.pdfUrl)}" target="_blank" rel="noopener">📄 Download PDF</a>`:''}</article>`).join('');
+  box.innerHTML=rows.map((n,i)=>`<article class="notice-card" id="notice-card-${i}"><div class="notice-meta"><span class="notice-tag ${n.category==='Holiday'?'holiday':''}">${esc(n.category)}</span><span>Issued: ${n.issueDate?new Date(n.issueDate).toLocaleDateString('en-IN'):'—'}</span></div><h3>${esc(n.title)}</h3><button class="notice-toggle" type="button" aria-expanded="false" onclick="toggleNotice(${i},this)">View Notice ↓</button><div class="notice-details"><p class="notice-description">${esc(n.description)}</p>${n.eventDate?`<p><b>${n.category==='Examination'?'Exam date':'Holiday / event date'}:</b> ${new Date(n.eventDate).toLocaleDateString('en-IN')}</p>`:''}${n.pdfUrl?`<a class="notice-download" href="${esc(n.pdfUrl)}" target="_blank" rel="noopener">📄 Download PDF</a>`:''}</div></article>`).join('');
  }catch(e){box.innerHTML='<div class="notice-empty">Notices are temporarily unavailable.</div>';console.error(e);}
 })();
 </script>
