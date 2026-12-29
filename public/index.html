@@ -116,6 +116,20 @@
       .contact-links{display:flex;gap:4px}.contact a{font-size:12px;padding:5px}
       footer{font-size:11px}.whatsapp{width:44px;height:44px;right:13px;bottom:13px}
     }
+  
+    .notice-board{background:#f7faff;padding:28px 5.5%}
+    .notice-board-inner{max-width:1120px;margin:auto}
+    .notice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;margin-top:16px}
+    .notice-card{background:#fff;border:1px solid #d8e3f2;border-radius:14px;padding:17px;box-shadow:0 3px 12px #10264d0b}
+    .notice-card .notice-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;font-size:12px;color:#64748b}
+    .notice-tag{display:inline-block;border-radius:30px;padding:4px 9px;background:#e7f0ff;color:#0756d9;font-weight:800}
+    .notice-tag.holiday{background:#fff1e8;color:#c45a12}
+    .notice-card h3{font-size:17px;margin-bottom:6px;color:#10264d}
+    .notice-card p{font-size:14px;color:#526783;white-space:pre-wrap}
+    .notice-card a{display:inline-block;margin-top:12px;color:#0756d9;font-weight:700;text-decoration:none}
+    .notice-empty{color:#64748b;text-align:center;padding:20px;background:#fff;border-radius:12px}
+    @media(max-width:650px){.notice-board{padding:23px 4%}}
+
   </style>
 
 </head>
@@ -125,7 +139,7 @@
     <div class="logo">ECE Kalpani Bazar</div>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#courses">Courses</a>
+      <a href="#notices">Notices</a><a href="#courses">Courses</a>
       <a href="#gallery">Gallery</a>
       <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
@@ -137,7 +151,7 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" onclick="closeMenu()">🏠 Home</a>
-    <a href="#courses" onclick="closeMenu()">💻 Courses</a>
+    <a href="#notices" onclick="closeMenu()">📢 Notices</a><a href="#courses" onclick="closeMenu()">💻 Courses</a>
     <a href="#gallery" onclick="closeMenu()">📸 Gallery</a>
     <a href="#notes" onclick="closeMenu()">📚 Notes</a>
     <a href="#contact" onclick="closeMenu()">📞 Contact</a>
@@ -150,6 +164,13 @@
   </div>
 
   <main>
+    <section class="notice-board" id="notices">
+      <div class="notice-board-inner">
+        <h2 class="title">📢 Notice Board</h2>
+        <p class="subtitle">Latest holiday and examination announcements</p>
+        <div class="notice-list" id="publicNoticeList"><div class="notice-empty">Loading notices…</div></div>
+      </div>
+    </section>
     <section class="hero" id="home">
       <div class="hero-text">
         <span>🎓 Welcome to ECE Computer Center</span>
@@ -469,6 +490,20 @@
     if(data.whatsapp){const wa=document.querySelector('.whatsapp');if(wa)wa.href='https://wa.me/'+String(data.whatsapp).replace(/[^0-9]/g,'');}
     if(data.footer)putText('footer',data.footer);
   }catch(error){console.warn('Managed website content unavailable:',error);}
+})();
+</script>
+
+
+<script>
+(async function loadPublicNotices(){
+ const box=document.getElementById('publicNoticeList'); if(!box)return;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const r=await fetch('/api/notices'); if(!r.ok)throw Error('Unable to load notices');
+  const rows=await r.json();
+  if(!rows.length){box.innerHTML='<div class="notice-empty">No notices published at the moment.</div>';return;}
+  box.innerHTML=rows.map(n=>`<article class="notice-card"><div class="notice-meta"><span class="notice-tag ${n.category==='Holiday'?'holiday':''}">${esc(n.category)}</span><span>Issued: ${n.issueDate?new Date(n.issueDate).toLocaleDateString('en-IN'):'—'}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.description)}</p>${n.eventDate?`<p><b>${n.category==='Examination'?'Exam date':'Holiday date'}:</b> ${new Date(n.eventDate).toLocaleDateString('en-IN')}</p>`:''}${n.pdfUrl?`<a href="${esc(n.pdfUrl)}" target="_blank" rel="noopener">📄 View / Download PDF</a>`:''}</article>`).join('');
+ }catch(e){box.innerHTML='<div class="notice-empty">Notices are temporarily unavailable.</div>';console.error(e);}
 })();
 </script>
 
