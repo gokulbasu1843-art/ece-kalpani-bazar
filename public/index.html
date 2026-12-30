@@ -201,6 +201,22 @@
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+   
+    .notice-board{background:#fff;padding-top:38px;padding-bottom:42px}
+    .notice-heading{max-width:1160px;margin:0 auto 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+    .notice-heading .title{text-align:left;margin:3px 0}.notice-heading .subtitle{text-align:left;margin:0}
+    .notice-kicker{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#b68a36}
+    .notice-live{display:inline-flex;align-items:center;gap:7px;border:1px solid #e8d6ae;background:#fffaf0;color:#805d1f;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+    .notice-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#d9ad55;box-shadow:0 0 0 4px #d9ad5525}
+    .notice-list{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .notice-item{display:flex;gap:12px;align-items:flex-start;padding:17px 18px;border:1px solid #e5eaf1;border-left:4px solid var(--gold);border-radius:12px;background:#fbfcfe;box-shadow:0 6px 18px #0a234508}
+    .notice-dot{flex:0 0 9px;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--blue)}
+    .notice-item h3{font-size:15px;color:var(--navy);margin-bottom:4px}
+    .notice-item p{font-size:13px;color:var(--muted);line-height:1.55}
+    .notice-date{display:block;margin-top:7px;color:#8a6a2d;font-size:11px;font-weight:700}
+    .notice-empty{grid-column:1/-1;text-align:center;padding:20px;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);font-size:13px}
+    @media(max-width:650px){.notice-board{padding:32px 4%}.notice-heading{align-items:flex-start;flex-direction:column}.notice-list{grid-template-columns:1fr}.notice-item{padding:14px}}
+
   </style>
 
 </head>
@@ -244,6 +260,16 @@
       </div>
       <div class="hero-images">
         <img src="images/posterece.jpeg" alt="ECE Computer Center computer lab">
+      </div>
+    </section>
+
+    <section class="notice-board" id="noticeBoard">
+      <div class="notice-heading">
+        <div><span class="notice-kicker">ECE UPDATES</span><h2 class="title">📢 Notice Board</h2><p class="subtitle">Important announcements and institute updates</p></div>
+        <span class="notice-live">LATEST NOTICES</span>
+      </div>
+      <div class="notice-list" id="noticeList" aria-live="polite">
+        <article class="notice-item"><span class="notice-dot"></span><div><h3>Welcome to ECE Computer Center</h3><p>Check this board regularly for important institute announcements.</p></div></article>
       </div>
     </section>
 
@@ -589,6 +615,18 @@
   try{
     const response=await fetch('/api/site'); if(!response.ok)return; const data=await response.json();
     if(data.notice)putText('.notice-text',data.notice);
+    const noticeBox=document.getElementById('noticeList');
+    if(noticeBox&&Array.isArray(data.notices)){
+      const visible=data.notices.filter(item=>item&&item.title&&item.message&&item.active!==false);
+      noticeBox.replaceChildren(...(visible.length?visible.map(item=>{
+        const card=document.createElement('article');card.className='notice-item';
+        const dot=document.createElement('span');dot.className='notice-dot';
+        const body=document.createElement('div');const title=document.createElement('h3');title.textContent=item.title;
+        const message=document.createElement('p');message.textContent=item.message;body.append(title,message);
+        if(item.date){const date=document.createElement('span');date.className='notice-date';date.textContent=item.date;body.append(date);}
+        card.append(dot,body);return card;
+      }):[Object.assign(document.createElement('div'),{className:'notice-empty',textContent:'No new notices at the moment. Please check again later.'})]));
+    }
     if(data.heroTitle)putText('.hero-text h1',data.heroTitle);
     if(data.heroText)putText('.hero-text p',data.heroText);
     if(data.heroImage){const img=document.querySelector('.hero-images img');if(img)img.src=data.heroImage;}
