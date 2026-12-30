@@ -217,6 +217,42 @@
     .notice-empty{grid-column:1/-1;text-align:center;padding:20px;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);font-size:13px}
     @media(max-width:650px){.notice-board{padding:32px 4%}.notice-heading{align-items:flex-start;flex-direction:column}.notice-list{grid-template-columns:1fr}.notice-item{padding:14px}}
 
+  
+  /* Modern learning hub refresh */
+  :root{--ece-ink:#10213f;--ece-muted:#64748b;--ece-blue:#2563eb;--ece-cyan:#06b6d4}
+  body{background:#f5f8ff;color:var(--ece-ink)}
+  header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(15,35,75,.08);border-bottom:1px solid #e7eefb}
+  header .logo{font-weight:850;letter-spacing:-.4px}
+  nav a{font-weight:650;transition:color .2s ease}
+  nav a:hover{color:var(--ece-blue)}
+  .hero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 85% 10%,rgba(34,211,238,.28),transparent 30%),linear-gradient(125deg,#102b62,#1749a5 58%,#087eaa);color:#fff;box-shadow:0 22px 55px rgba(23,73,165,.2)}
+  .hero h1{color:#fff;letter-spacing:-1.5px;line-height:1.08}
+  .hero p{color:#e3efff}
+  .hero .btn{background:#fff;color:#1645a0;border:0;font-weight:800;border-radius:13px;padding:13px 20px}
+  .hero-images img{border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.24)}
+  .notice-board,.learning-hub,.quick-quiz{border:1px solid #e3ebfa;border-radius:22px;box-shadow:0 12px 32px rgba(31,61,110,.06)}
+  #courses,#gallery,.admission-process,.documents-section,.notes,.contact{scroll-margin-top:90px}
+  .course-list h3,.gallery-card,.note-card,.step{border:1px solid #e7edf8;border-radius:18px;box-shadow:0 8px 24px rgba(24,50,90,.06);transition:transform .22s ease,box-shadow .22s ease}
+  .course-list h3:hover,.gallery-card:hover,.note-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(24,50,90,.12)}
+  .learning-hub{margin:28px 0;padding:26px;background:linear-gradient(135deg,#fff,#f0f6ff)}
+  .hub-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .hub-kicker{font-size:12px;font-weight:850;letter-spacing:1.4px;color:#2563eb}
+  .learning-hub h2{margin:7px 0;color:#10213f;font-size:clamp(24px,4vw,34px)}
+  .hub-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .hub-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#eaf1ff;color:#1645a0;padding:12px 16px;border-radius:12px;font-weight:750}
+  .hub-link.primary{background:#2563eb;color:#fff}
+  .hub-caption{color:#64748b;margin:0;max-width:650px}
+  .quick-quiz{margin:24px 0;padding:24px;background:#fff}
+  .quick-quiz h2{margin:5px 0 8px}
+  .quiz-question{font-size:18px;font-weight:750;margin:18px 0 12px}
+  .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .quiz-options button{padding:13px;text-align:left;border:1px solid #dbe5f5;border-radius:12px;background:#f8faff;color:#14284b;font:inherit;cursor:pointer}
+  .quiz-options button:hover{border-color:#2563eb;background:#eff5ff}
+  .quiz-options button:focus-visible,.hub-link:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+  #quizFeedback{min-height:24px;font-weight:750;margin:12px 0 0}
+  @media(max-width:600px){.hero{border-radius:20px}.learning-hub,.quick-quiz{padding:19px}.quiz-options{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
   </style>
 
 </head>
@@ -273,6 +309,33 @@
       </div>
     </section>
 
+
+    <section class="learning-hub" aria-labelledby="learningHubTitle">
+      <div class="hub-top">
+        <div><span class="hub-kicker">LEARN • PRACTISE • GROW</span><h2 id="learningHubTitle">Your Learning Hub 💻</h2><p class="hub-caption">Everything you need to take the next step in your computer-learning journey.</p></div>
+        <div aria-hidden="true" style="font-size:54px">🎓</div>
+      </div>
+      <div class="hub-actions">
+        <a class="hub-link primary" href="#courses">Explore Courses →</a>
+        <a class="hub-link" href="#notes">📚 Study Notes</a>
+        <a class="hub-link" href="#contact">☎ Contact Center</a>
+        <button class="hub-link" type="button" onclick="openLogin()">👤 Student Login</button>
+      </div>
+    </section>
+
+    <section class="quick-quiz" aria-labelledby="quickQuizTitle">
+      <span class="hub-kicker">TEST YOUR KNOWLEDGE</span>
+      <h2 id="quickQuizTitle">Quick Computer Quiz 🧠</h2>
+      <p class="hub-caption">Try a short question and check your computer fundamentals.</p>
+      <p class="quiz-question">Which of these is an example of an operating system?</p>
+      <div class="quiz-options">
+        <button type="button" onclick="eceQuizAnswer(this,false)">A. Microsoft Word</button>
+        <button type="button" onclick="eceQuizAnswer(this,true)">B. Windows 11</button>
+        <button type="button" onclick="eceQuizAnswer(this,false)">C. Google Chrome</button>
+        <button type="button" onclick="eceQuizAnswer(this,false)">D. PowerPoint</button>
+      </div>
+      <p id="quizFeedback" role="status" aria-live="polite"></p>
+    </section>
     <section id="courses">
       <h2 class="title">🎓 Our Courses</h2>
       <p class="subtitle">Choose a course and build your computer skills</p>
@@ -640,5 +703,15 @@
 })();
 </script>
 
+<script>
+function eceQuizAnswer(button,isCorrect){
+  const feedback=document.getElementById('quizFeedback');
+  document.querySelectorAll('.quiz-options button').forEach(option=>{option.disabled=true;option.style.opacity='.72';});
+  button.style.borderColor=isCorrect?'#16a34a':'#dc2626';
+  button.style.background=isCorrect?'#ecfdf5':'#fef2f2';
+  feedback.textContent=isCorrect?'✅ Correct! Windows 11 is an operating system.':'❌ Not quite. The correct answer is Windows 11.';
+  feedback.style.color=isCorrect?'#15803d':'#b91c1c';
+}
+</script>
 </body>
 </html>
