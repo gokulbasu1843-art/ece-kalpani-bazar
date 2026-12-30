@@ -22,6 +22,7 @@ const Site = mongoose.model('SiteContent',siteSchema);
 
 const defaults = {
   notice:'🎓 Admissions Open for 2026-27 Session | PGDCA • ADCA • DCA • Tally Prime + GST • Excel',
+  notices:[{title:'Admissions Open for 2026-27',message:'Contact ECE Computer Center for course details and admission information.',date:'',active:true}],
   heroTitle:'Learn Computer Skills For Your Bright Future 💻',
   heroText:'PGDCA | ADCA | DCA | Advanced Excel | Tally Prime | Professional Computer Training',
   heroImage:'images/posterece.jpeg',
