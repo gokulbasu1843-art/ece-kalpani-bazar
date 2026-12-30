@@ -17,7 +17,7 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);
-if(window.emailjs) emailjs.init({publicKey:'9gGKHifZbvMCwAYEG'});let token=localStorage.getItem('eceAdminToken')||'',admissions=[];
+if(window.emailjs) emailjs.init({publicKey:'TBr8RH7DMCos-RqR3'});let token=localStorage.getItem('eceAdminToken')||'',admissions=[];
 const today=()=>new Date().toISOString().slice(0,10);$('admDate').value=today();$('feeDate').value=today();$('attDate').value=today();
 function headers(){return {'Content-Type':'application/json','Authorization':'Bearer '+token}}
 async function api(url,options={}){const r=await fetch(url,{...options,headers:{...headers(),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(r.status===401){logout();throw Error(d.message||'Session expired')}if(!r.ok)throw Error(d.message||'Request failed');return d}
