@@ -135,7 +135,112 @@ app.post('/api/admissions',async(req,res)=>{
 app.get('/api/admin/admissions',requireAdmin,async(req,res)=>{try{res.json(await Admission.find().sort({createdAt:-1}).lean())}catch(e){res.status(500).json({message:e.message})}});
 app.post('/api/admin/admissions',requireAdmin,async(req,res)=>{try{const b=req.body||{};if(!cleanText(b.name)||!cleanText(b.phone)||!cleanText(b.course))return res.status(400).json({message:'Name, phone and course are required.'});const row=await Admission.create({name:cleanText(b.name),phone:cleanText(b.phone,30),email:cleanText(b.email,150).toLowerCase(),guardian:cleanText(b.guardian),course:cleanText(b.course),address:cleanText(b.address,1000),totalFee:Math.max(0,Number(b.totalFee)||0),status:['Enquiry','Admitted','Active','Completed','Cancelled'].includes(b.status)?b.status:'Admitted',admissionDate:b.admissionDate?new Date(b.admissionDate):new Date()});res.status(201).json(row)}catch(e){res.status(400).json({message:e.message})}});
 app.put('/api/admin/admissions/:id',requireAdmin,async(req,res)=>{try{if(!validId(req.params.id))return res.status(400).json({message:'Invalid admission ID'});const b=req.body||{};const update={};['name','phone','email','guardian','course','address','status'].forEach(k=>{if(b[k]!==undefined)update[k]=cleanText(b[k],k==='address'?1000:300)});if(b.totalFee!==undefined)update.totalFee=Math.max(0,Number(b.totalFee)||0);if(b.admissionDate)update.admissionDate=new Date(b.admissionDate);const row=await Admission.findByIdAndUpdate(req.params.id,update,{new:true,runValidators:true});if(!row)return res.status(404).json({message:'Admission not found'});res.json(row)}catch(e){res.status(400).json({message:e.message})}});
-app.delete('/api/admin/admissions/:id',requireAdmin,async(req,res)=>{try{if(!validId(req.params.id))return res.status(400).json({message:'Invalid admission ID'});await Admission.findByIdAndDelete(req.params.id);res.json({success:true})}catch(e){res.status(400).json({message:e.message})}});
+app.delete('/api/admin/admissions/:id',requireAdmin,async(req,res)=>{try{if(!validId(req.params.id))return res.status(400).json({message:'Invalid admission ID'});await Admission.findByIdAndDelete(req.params.id);await Promise.all([Fee.deleteMany({student:req.params.id}),Attendance.deleteMany({student:req.params.id})]);res.json({success:true})}catch(e){res.status(400).json({message:e.message})}});
+
+
+// Fee ledger: records payments made against an institute admission.
+const feeSchema = new mongoose.Schema({
+  student:{type:mongoose.Schema.Types.ObjectId,ref:'Admission',required:true,index:true},
+  amount:{type:Number,required:true,min:0},
+  method:{type:String,enum:['Cash','UPI','Bank Transfer','Card','Online','Other'],default:'Cash'},
+  status:{type:String,enum:['Paid','Pending','Failed','Refunded'],default:'Paid'},
+  transactionId:{type:String,default:'',trim:true,maxlength:120},
+  paidAt:{type:Date,default:Date.now},
+  note:{type:String,default:'',maxlength:500}
+},{timestamps:true});
+const Fee = mongoose.models.Fee || mongoose.model('Fee',feeSchema);
+
+// One attendance entry per admission and calendar date.
+const attendanceSchema = new mongoose.Schema({
+  student:{type:mongoose.Schema.Types.ObjectId,ref:'Admission',required:true},
+  date:{type:String,required:true,match:/^\d{4}-\d{2}-\d{2}$/},
+  status:{type:String,enum:['Present','Absent','Late','Leave'],required:true},
+  remarks:{type:String,default:'',maxlength:500}
+},{timestamps:true});
+attendanceSchema.index({student:1,date:1},{unique:true});
+const Attendance = mongoose.models.Attendance || mongoose.model('Attendance',attendanceSchema);
+
+app.get('/api/admin/fees',requireAdmin,async(req,res)=>{
+  try {
+    const rows=await Fee.find().populate('student','name phone course').sort({paidAt:-1,createdAt:-1}).lean();
+    res.json(rows);
+  } catch(e){res.status(500).json({message:'Could not load fee records.'});}
+});
+app.post('/api/admin/fees',requireAdmin,async(req,res)=>{
+  try {
+    const b=req.body||{}, amount=Number(b.amount);
+    if(!validId(b.student)||!Number.isFinite(amount)||amount<=0) return res.status(400).json({message:'Select a valid student and enter an amount greater than zero.'});
+    const student=await Admission.findById(b.student);
+    if(!student) return res.status(404).json({message:'Admission record not found.'});
+    const methods=['Cash','UPI','Bank Transfer','Card','Online','Other'];
+    const statuses=['Paid','Pending','Failed','Refunded'];
+    const row=await Fee.create({
+      student:student._id,amount,
+      method:methods.includes(b.method)?b.method:'Cash',
+      status:statuses.includes(b.status)?b.status:'Paid',
+      transactionId:cleanText(b.transactionId,120),
+      paidAt:b.paidAt&&!Number.isNaN(Date.parse(b.paidAt))?new Date(b.paidAt):new Date(),
+      note:cleanText(b.note,500)
+    });
+    res.status(201).json(row);
+  } catch(e){res.status(400).json({message:'Could not save fee record.'});}
+});
+app.delete('/api/admin/fees/:id',requireAdmin,async(req,res)=>{
+  try {
+    if(!validId(req.params.id)) return res.status(400).json({message:'Invalid fee record ID.'});
+    const row=await Fee.findByIdAndDelete(req.params.id);
+    if(!row) return res.status(404).json({message:'Fee record not found.'});
+    res.json({success:true});
+  } catch(e){res.status(400).json({message:'Could not delete fee record.'});}
+});
+
+app.get('/api/admin/attendance',requireAdmin,async(req,res)=>{
+  try {
+    const filter={};
+    if(req.query.date){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date))) return res.status(400).json({message:'Date must use YYYY-MM-DD format.'});
+      filter.date=String(req.query.date);
+    }
+    const rows=await Attendance.find(filter).populate('student','name phone course').sort({date:-1,createdAt:-1}).lean();
+    res.json(rows);
+  } catch(e){res.status(500).json({message:'Could not load attendance records.'});}
+});
+app.post('/api/admin/attendance',requireAdmin,async(req,res)=>{
+  try {
+    const b=req.body||{}, date=String(b.date||''), status=String(b.status||'');
+    if(!validId(b.student)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!['Present','Absent','Late','Leave'].includes(status))
+      return res.status(400).json({message:'Select a student, valid date and attendance status.'});
+    const student=await Admission.findById(b.student);
+    if(!student) return res.status(404).json({message:'Admission record not found.'});
+    const row=await Attendance.findOneAndUpdate(
+      {student:student._id,date},
+      {$set:{status,remarks:cleanText(b.remarks,500)}},
+      {upsert:true,new:true,runValidators:true,setDefaultsOnInsert:true}
+    );
+    res.json(row);
+  } catch(e){res.status(400).json({message:'Could not save attendance record.'});}
+});
+app.delete('/api/admin/attendance/:id',requireAdmin,async(req,res)=>{
+  try {
+    if(!validId(req.params.id)) return res.status(400).json({message:'Invalid attendance ID.'});
+    const row=await Attendance.findByIdAndDelete(req.params.id);
+    if(!row) return res.status(404).json({message:'Attendance record not found.'});
+    res.json({success:true});
+  } catch(e){res.status(400).json({message:'Could not delete attendance record.'});}
+});
+
+app.get('/api/admin/payment-report',requireAdmin,async(req,res)=>{
+  try {
+    const rows=await Fee.find({method:{$in:['UPI','Bank Transfer','Card','Online']}})
+      .populate('student','name course').sort({paidAt:-1}).lean();
+    const summary=await Fee.aggregate([
+      {$match:{method:{$in:['UPI','Bank Transfer','Card','Online']}}},
+      {$group:{_id:'$method',amount:{$sum:{$cond:[{$eq:['$status','Paid']},'$amount',0]}},count:{$sum:1}}},
+      {$sort:{_id:1}}
+    ]);
+    res.json({rows,summary});
+  } catch(e){res.status(500).json({message:'Could not load payment report.'});}
+});
 
 app.get('/health',(req,res)=>res.json({ok:true}));
 const PORT=process.env.PORT||3000;
