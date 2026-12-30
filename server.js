@@ -208,7 +208,7 @@ app.get('/api/admin/attendance',requireAdmin,async(req,res)=>{
 app.post('/api/admin/attendance',requireAdmin,async(req,res)=>{
   try {
     const b=req.body||{}, date=String(b.date||''), status=String(b.status||'');
-    if(!validId(b.student)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!['Present','Absent','Late','Leave'].includes(status))
+    if(!validId(b.student)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['Present','Absent','Late','Leave'].includes(status))
       return res.status(400).json({message:'Select a student, valid date and attendance status.'});
     const student=await Admission.findById(b.student);
     if(!student) return res.status(404).json({message:'Admission record not found.'});
