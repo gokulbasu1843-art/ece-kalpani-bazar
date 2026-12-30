@@ -155,25 +155,5 @@ app.delete('/api/admin/attendance/:id',requireAdmin,async(req,res)=>{try{if(!val
 
 app.get('/health',(req,res)=>res.json({ok:true}));
 const PORT=process.env.PORT||3000;
-
-// Start accepting requests only after MongoDB is reachable. This prevents
-// Mongoose from silently buffering notice writes while the database is offline.
-async function startServer(){
-  if(!MONGODB_URI){
-    console.error('Startup blocked: MONGODB_URI is missing. Add the MongoDB Atlas connection string in Render Environment.');
-    process.exit(1);
-  }
-  try {
-    await mongoose.connect(MONGODB_URI, {
-      serverSelectionTimeoutMS: 15000,
-      connectTimeoutMS: 15000
-    });
-    console.log(`MongoDB connected: ${mongoose.connection.name}`);
-    app.listen(PORT,()=>console.log(`ECE website running on ${PORT}`));
-  } catch(error) {
-    console.error('MongoDB connection failed. Check MONGODB_URI, Atlas database user/password, and Atlas Network Access allowlist.');
-    console.error(error.message);
-    process.exit(1);
-  }
-}
-startServer();
+if(MONGODB_URI) mongoose.connect(MONGODB_URI).then(()=>console.log('MongoDB connected')).catch(e=>console.error('MongoDB connection failed:',e.message));
+app.listen(PORT,()=>console.log(`ECE website running on ${PORT}`));

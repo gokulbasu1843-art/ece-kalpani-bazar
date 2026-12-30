@@ -116,41 +116,6 @@
       .contact-links{display:flex;gap:4px}.contact a{font-size:12px;padding:5px}
       footer{font-size:11px}.whatsapp{width:44px;height:44px;right:13px;bottom:13px}
     }
-  
-    .notice-board{background:#f7faff;padding:20px 5.5%}
-    .notice-board-inner{max-width:980px;margin:auto}
-    .notice-board .title{font-size:25px;margin-bottom:4px}
-    .notice-board .subtitle{margin-bottom:12px}
-    .notice-list{display:grid;grid-template-columns:1fr;gap:12px;margin:12px auto 0;max-width:850px}
-    .notice-card{background:#fff;border:1px solid #d8e3f2;border-radius:14px;padding:15px 17px;box-shadow:0 3px 12px #10264d0b}
-    .notice-card .notice-description{margin-top:8px}
-    .notice-details{display:none;margin-top:10px}.notice-card.is-open .notice-details{display:block}
-    .notice-toggle{margin-top:10px;padding:9px 13px;border:0;border-radius:9px;background:#e7f0ff;color:#0756d9;font-weight:800;cursor:pointer}
-    .admission-form-section[hidden]{display:none!important}
-    .admission-open-btn{margin:12px auto 0;display:block}
-    .notice-card .notice-download{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;border-radius:9px;background:#0756d9;color:#fff;text-decoration:none;font-weight:700;font-size:13px}
-    .notice-card .notice-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;font-size:12px;color:#64748b}
-    .notice-tag{display:inline-block;border-radius:30px;padding:4px 9px;background:#e7f0ff;color:#0756d9;font-weight:800}
-    .notice-tag.holiday{background:#fff1e8;color:#c45a12}
-    .notice-card h3{font-size:17px;margin-bottom:6px;color:#10264d}
-    .notice-card p{font-size:14px;color:#526783;white-space:pre-wrap}
-    .notice-card a{display:inline-block;margin-top:12px;color:#0756d9;font-weight:700;text-decoration:none}
-    .notice-empty{color:#64748b;text-align:center;padding:20px;background:#fff;border-radius:12px}
-    @media(max-width:650px){.notice-board{padding:23px 4%}}
-
-
-    .admission-form-section{background:#f1f6ff}
-    .admission-form-wrap{max-width:920px;margin:0 auto;background:#fff;border:1px solid #d8e3f2;border-radius:18px;padding:22px;box-shadow:0 8px 28px #10264d0d}
-    .admission-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
-    .admission-field{display:grid;gap:6px}.admission-field.full{grid-column:1/-1}
-    .admission-field label{font-size:13px;font-weight:700;color:#19345a}
-    .admission-field input,.admission-field select,.admission-field textarea{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:9px;background:#fff;color:#173052;font-size:14px;min-height:44px}
-    .admission-field textarea{min-height:82px;resize:vertical}
-    .admission-submit{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .admission-message{font-size:13px;font-weight:600;color:#15803d}.admission-message.error{color:#b91c1c}
-    .admission-note{font-size:12px;color:#64748b;margin-top:12px}
-    @media(max-width:650px){.admission-form-wrap{padding:15px}.admission-form-grid{grid-template-columns:1fr}.admission-field.full{grid-column:auto}}
-
   </style>
 
 </head>
@@ -160,7 +125,7 @@
     <div class="logo">ECE Kalpani Bazar</div>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#admission-form" onclick="showAdmissionForm(event)">Admission</a><a href="#notices">Notices</a><a href="#courses">Courses</a>
+      <a href="#courses">Courses</a>
       <a href="#gallery">Gallery</a>
       <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
@@ -172,8 +137,7 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" onclick="closeMenu()">🏠 Home</a>
-    <a href="#admission-form" onclick="closeMenu();showAdmissionForm(event)">📝 Admission Form</a>
-    <a href="#notices" onclick="closeMenu()">📢 Notices</a><a href="#courses" onclick="closeMenu()">💻 Courses</a>
+    <a href="#courses" onclick="closeMenu()">💻 Courses</a>
     <a href="#gallery" onclick="closeMenu()">📸 Gallery</a>
     <a href="#notes" onclick="closeMenu()">📚 Notes</a>
     <a href="#contact" onclick="closeMenu()">📞 Contact</a>
@@ -191,18 +155,10 @@
         <span>🎓 Welcome to ECE Computer Center</span>
         <h1>Learn Computer Skills For Your Bright Future 💻</h1>
         <p>PGDCA | ADCA | DCA | Advanced Excel | Tally Prime | Professional Computer Training</p>
-        <button class="btn" type="button" onclick="showAdmissionForm()">Apply for Admission</button>
+        <button class="btn" type="button" onclick="openAdmission()">Apply for Admission</button>
       </div>
       <div class="hero-images">
         <img src="images/lab.jpg" alt="ECE Computer Center computer lab">
-      </div>
-    </section>
-
-    <section class="notice-board" id="notices">
-      <div class="notice-board-inner">
-        <h2 class="title">📢 Notice Board</h2>
-        <p class="subtitle">Latest holiday and examination announcements</p>
-        <div class="notice-list" id="publicNoticeList"><div class="notice-empty">Loading notices…</div></div>
       </div>
     </section>
 
@@ -224,31 +180,6 @@
         <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>👨‍🎓 Students</h3></div>
         <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>💻 Computer Lab</h3></div>
         <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>🏆 Certificate Distribution</h3></div>
-      </div>
-    </section>
-
-    <section class="admission-form-section" id="admission-form" hidden>
-      <h2 class="title">📝 Online Admission Form</h2>
-      <p class="subtitle">Fill in your details. Our team will contact you to complete the admission.</p>
-      <button class="notice-toggle admission-open-btn" type="button" onclick="hideAdmissionForm()">✕ Close Admission Form</button>
-      <div class="admission-form-wrap">
-        <form id="onlineAdmissionForm" onsubmit="submitAdmissionApplication(event)">
-          <div class="admission-form-grid">
-            <div class="admission-field"><label for="appFullName">Student full name *</label><input id="appFullName" name="fullName" required maxlength="100" autocomplete="name" placeholder="Enter full name"></div>
-            <div class="admission-field"><label for="appDob">Date of birth *</label><input id="appDob" name="dateOfBirth" type="date" required></div>
-            <div class="admission-field"><label for="appGender">Gender *</label><select id="appGender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-            <div class="admission-field"><label for="appGuardian">Father / Guardian name *</label><input id="appGuardian" name="guardianName" required maxlength="100" placeholder="Parent or guardian name"></div>
-            <div class="admission-field"><label for="appPhone">Mobile number *</label><input id="appPhone" name="phone" type="tel" inputmode="tel" required maxlength="20" placeholder="10-digit mobile number"></div>
-            <div class="admission-field"><label for="appWhatsapp">WhatsApp number</label><input id="appWhatsapp" name="whatsapp" type="tel" inputmode="tel" maxlength="20" placeholder="If different from mobile"></div>
-            <div class="admission-field"><label for="appEmail">Email address</label><input id="appEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-            <div class="admission-field"><label for="appQualification">Last qualification *</label><input id="appQualification" name="qualification" required maxlength="120" placeholder="e.g. HSLC, HS, Graduate"></div>
-            <div class="admission-field"><label for="appCourse">Select course *</label><select id="appCourse" name="course" required><option value="">Choose a course</option><option>ADCA</option><option>PGDCA</option><option>DCA</option><option>CCA</option><option>MS Office</option><option>Tally - GST</option><option>Advanced Excel</option><option>Web Designing</option><option>Coding / Programming</option><option>Computer Science</option><option>E-Commerce</option><option>Other</option></select></div>
-            <div class="admission-field"><label for="appBatch">Preferred class timing</label><select id="appBatch" name="batchPreference"><option>Any</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-            <div class="admission-field full"><label for="appAddress">Full address *</label><textarea id="appAddress" name="address" required maxlength="500" placeholder="Village / Town, Post Office, District, PIN"></textarea></div>
-          </div>
-          <div class="admission-submit"><button class="btn" id="admissionSubmitBtn" type="submit">Submit Admission Application</button><span id="admissionFormMessage" class="admission-message" role="status" aria-live="polite"></span></div>
-          <p class="admission-note">Submitting this form is an application, not final admission. The institute will contact you to verify details and explain fees and required documents.</p>
-        </form>
       </div>
     </section>
 
@@ -297,6 +228,25 @@
 
   <footer>© 2026 ECE Kalpani Bazar | Kalpani Bazar<br>💻 Developed by GB</footer>
   <a href="https://wa.me/918453670810" class="whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+
+  <!-- Public admission enquiry modal -->
+  <div class="modal" id="admissionBox" role="dialog" aria-modal="true" aria-labelledby="admissionTitle">
+    <div class="modal-card">
+      <button class="close-btn" type="button" onclick="closeAdmission()" aria-label="Close">×</button>
+      <h2 id="admissionTitle">Admission Enquiry 🎓</h2>
+      <form id="publicAdmissionForm" onsubmit="submitPublicAdmission(event)">
+        <input id="admPublicName" placeholder="Student name *" maxlength="120" required>
+        <input id="admPublicPhone" placeholder="Phone number *" type="tel" maxlength="30" required>
+        <input id="admPublicEmail" placeholder="Email address" type="email" maxlength="150">
+        <input id="admPublicGuardian" placeholder="Guardian name" maxlength="120">
+        <input id="admPublicCourse" placeholder="Course interested in * (e.g. ADCA)" maxlength="120" required>
+        <textarea id="admPublicAddress" placeholder="Address" maxlength="1000" style="width:100%;min-height:75px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin-top:7px"></textarea>
+        <button class="action" type="submit" id="admPublicSubmit">Submit Admission Enquiry</button>
+        <p id="admPublicStatus" role="status" style="font-size:13px"></p>
+      </form>
+    </div>
+  </div>
 
   <!-- Registration modal -->
   <div class="modal" id="registerBox" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
@@ -348,6 +298,31 @@
     let generatedOTP = null;
     let otpVerified = false;
     let activeNoteId = "";
+
+
+    function openAdmission() { showModal("admissionBox"); }
+    function closeAdmission() { hideModal("admissionBox"); }
+    async function submitPublicAdmission(event) {
+      event.preventDefault();
+      const button=$("admPublicSubmit"), status=$("admPublicStatus");
+      const payload={name:$("admPublicName").value.trim(),phone:$("admPublicPhone").value.trim(),email:$("admPublicEmail").value.trim(),guardian:$("admPublicGuardian").value.trim(),course:$("admPublicCourse").value.trim(),address:$("admPublicAddress").value.trim()};
+      button.disabled=true; status.textContent="Submitting...";
+      try {
+        const response=await fetch('/api/admissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const result=await response.json(); if(!response.ok) throw new Error(result.message||'Submission failed');
+        status.textContent='Thank you! Your admission enquiry has been submitted.';
+        try {
+          if(!window.emailjs) throw new Error('EmailJS unavailable');
+          await emailjs.send('service_zz2tol8','template_of7trqd',{notification_type:'New Admission Enquiry',subject:'New admission enquiry received',name:payload.name,phone:payload.phone,email:payload.email,course:payload.course,message:'Guardian: '+(payload.guardian||'Not provided')+'\nAddress: '+(payload.address||'Not provided'),time:new Date().toLocaleString('en-IN')});
+          status.textContent='Admission enquiry submitted. Email notification sent to the institute.';
+        } catch(mailError) {
+          console.error('Admission notification email failed:',mailError);
+          status.textContent='Admission enquiry submitted and saved. Email notification could not be sent; please check EmailJS template settings.';
+        }
+        $("publicAdmissionForm").reset();
+      } catch(error) { status.textContent=error.message||'Could not submit. Please try again.'; }
+      finally { button.disabled=false; }
+    }
 
     function toggleMenu() {
       const menu = $("mobileMenu");
@@ -538,52 +513,6 @@
     if(data.whatsapp){const wa=document.querySelector('.whatsapp');if(wa)wa.href='https://wa.me/'+String(data.whatsapp).replace(/[^0-9]/g,'');}
     if(data.footer)putText('footer',data.footer);
   }catch(error){console.warn('Managed website content unavailable:',error);}
-})();
-</script>
-
-
-<script>
-function showAdmissionForm(event){
-  if(event) event.preventDefault();
-  const section=document.getElementById('admission-form');
-  if(!section)return;
-  section.hidden=false;
-  section.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function hideAdmissionForm(){
-  const section=document.getElementById('admission-form');
-  if(section){section.hidden=true;document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});}
-}
-function toggleNotice(index,button){
-  const card=document.getElementById('notice-card-'+index);
-  if(!card)return;
-  const open=card.classList.toggle('is-open');
-  button.setAttribute('aria-expanded',String(open));
-  button.textContent=open?'Hide Notice ↑':'View Notice ↓';
-}
-
-async function submitAdmissionApplication(event){
-  event.preventDefault();
-  const form=document.getElementById('onlineAdmissionForm'),btn=document.getElementById('admissionSubmitBtn'),msg=document.getElementById('admissionFormMessage');
-  const data=Object.fromEntries(new FormData(form).entries());
-  btn.disabled=true;btn.textContent='Submitting…';msg.className='admission-message';msg.textContent='';
-  try{
-    const response=await fetch('/api/admissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Could not submit application.');
-    form.reset();msg.textContent='✓ '+result.message;
-  }catch(error){msg.className='admission-message error';msg.textContent='Error: '+error.message;}
-  finally{btn.disabled=false;btn.textContent='Submit Admission Application';}
-}
-
-(async function loadPublicNotices(){
- const box=document.getElementById('publicNoticeList'); if(!box)return;
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- try{
-  const r=await fetch('/api/notices'); if(!r.ok)throw Error('Unable to load notices');
-  const rows=await r.json();
-  if(!rows.length){box.innerHTML='<div class="notice-empty">No notices published at the moment.</div>';return;}
-  box.innerHTML=rows.map((n,i)=>`<article class="notice-card" id="notice-card-${i}"><div class="notice-meta"><span class="notice-tag ${n.category==='Holiday'?'holiday':''}">${esc(n.category)}</span><span>Issued: ${n.issueDate?new Date(n.issueDate).toLocaleDateString('en-IN'):'—'}</span></div><h3>${esc(n.title)}</h3><button class="notice-toggle" type="button" aria-expanded="false" onclick="toggleNotice(${i},this)">View Notice ↓</button><div class="notice-details"><p class="notice-description">${esc(n.description)}</p>${n.eventDate?`<p><b>${n.category==='Examination'?'Exam date':'Holiday / event date'}:</b> ${new Date(n.eventDate).toLocaleDateString('en-IN')}</p>`:''}${n.pdfUrl?`<a class="notice-download" href="${esc(n.pdfUrl)}" target="_blank" rel="noopener">📄 Download PDF</a>`:''}</div></article>`).join('');
- }catch(e){box.innerHTML='<div class="notice-empty">Notices are temporarily unavailable.</div>';console.error(e);}
 })();
 </script>
 
