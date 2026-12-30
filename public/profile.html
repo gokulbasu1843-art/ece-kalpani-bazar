@@ -1,207 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Student Profile</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1b3a">
+<title>Student Dashboard | ECE Computer Center</title>
 <style>
-
-body{
-
-font-family:Arial;
-background:#f1f5f9;
-padding:40px;
-
-}
-
-.profile{
-
-max-width:500px;
-margin:auto;
-
-background:white;
-padding:40px;
-
-border-radius:20px;
-
-box-shadow:
-0 10px 30px rgba(0,0,0,.08);
-
-text-align:center;
-
-}
-
-.profile h1{
-
-margin-bottom:20px;
-
-}
-
-.info{
-
-margin:15px 0;
-
-font-size:18px;
-
-}
-
-.logout{
-
-margin-top:30px;
-
-padding:14px 30px;
-
-border:none;
-
-background:#ef4444;
-
-color:white;
-
-border-radius:10px;
-
-cursor:pointer;
-
-}
-
+:root{--navy:#0b1b3a;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f4f7fc;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.topbar{background:var(--navy);color:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;color:#b9c8e2;font-size:11px;font-weight:500;margin-top:3px}
+.top-actions{display:flex;gap:10px;align-items:center}.top-actions a,.logout{border:1px solid #ffffff45;background:transparent;color:#fff;text-decoration:none;padding:9px 13px;border-radius:9px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:32px auto;padding:0 20px}.welcome{background:linear-gradient(120deg,#102b5d,#2563eb);color:#fff;border-radius:22px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 35px #173e7b22}
+.welcome h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.welcome p{margin:0;color:#dce8ff}.welcome-icon{font-size:48px;background:#ffffff1c;width:82px;height:82px;display:grid;place-items:center;border-radius:24px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #0b1b3a08}
+.profile-card{grid-column:span 1}.card-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}.student-name{font-size:20px;font-weight:800;margin:10px 0 5px}.email{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.avatar{width:48px;height:48px;border-radius:15px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.note-card{display:flex;flex-direction:column;min-height:170px}.note-icon{font-size:25px}.note-card h3{font-size:16px;margin:12px 0 6px}.note-card p{font-size:12px;color:var(--muted);margin:0 0 16px}.primary{margin-top:auto;background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}.primary:hover{background:#174bc0}
+.feature-card{min-height:130px}.feature-card .symbol{font-size:25px}.feature-card h3{font-size:15px;margin:12px 0 5px}.feature-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.soon{display:inline-block;margin-top:12px;background:#f1f5f9;color:#64748b;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px}.footer{text-align:center;color:#8490a3;font-size:12px;padding:30px 10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card{grid-column:span 2}.welcome{padding:23px}.welcome-icon{width:65px;height:65px;font-size:36px}}
+@media(max-width:480px){main{margin:20px auto;padding:0 14px}.grid{grid-template-columns:1fr}.profile-card{grid-column:span 1}.topbar{padding:13px 15px}.top-actions a{display:none}.welcome-icon{display:none}.card{padding:17px}}
 </style>
-
 </head>
-
 <body>
+<header class="topbar">
+  <div class="brand">ECE COMPUTER CENTER<small>STUDENT LEARNING PORTAL · KALPANI BAZAR</small></div>
+  <div class="top-actions"><a href="/">Visit Website</a><button class="logout" type="button" onclick="logout()">Log out</button></div>
+</header>
+<main>
+  <section class="welcome">
+    <div><h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1><p>Your learning journey continues here. Choose a resource and keep learning.</p></div>
+    <div class="welcome-icon" aria-hidden="true">🎓</div>
+  </section>
 
-<div class="profile">
+  <div class="section-head"><div><h2>Your Account</h2><p>Student profile information</p></div></div>
+  <section class="grid">
+    <article class="card profile-card">
+      <div class="avatar">👤</div><div class="card-label">Student profile</div>
+      <div class="student-name" id="profileName">Student</div><div class="email" id="profileEmail"></div>
+    </article>
+  </section>
 
-<h1>
-Student Profile 👤
-</h1>
+  <div class="section-head"><div><h2>Study Materials 📚</h2><p>Open your available course notes</p></div></div>
+  <section class="grid" id="notesGrid"><div class="card empty">Loading study materials…</div></section>
 
-<div class="info">
-Name:
-<span id="profileName"></span>
-</div>
-
-<div class="info">
-Email:
-<span id="profileEmail"></span>
-</div>
-
-<h2 style="
-margin-top:40px;
-margin-bottom:20px;">
-
-Your Notes 📚
-
-</h2>
-
-<button
-onclick="openCF()"
-style="
-padding:14px 25px;
-border:none;
-background:#2563eb;
-color:white;
-border-radius:10px;
-cursor:pointer;
-margin:10px;">
-
-Computer Fundamentals
-
-</button>
-
-<button
-onclick="openEX()"
-style="
-padding:14px 25px;
-border:none;
-background:#16a34a;
-color:white;
-border-radius:10px;
-cursor:pointer;
-margin:10px;">
-
-Excel Notes
-
-</button>
-<br>
-<button
-class="logout"
-onclick="logout()">
-
-Logout
-
-</button>
-</div>
-
+  <div class="section-head"><div><h2>Student Services</h2><p>More student portal services</p></div></div>
+  <section class="grid">
+    <article class="card feature-card"><div class="symbol">📝</div><h3>Online Examination</h3><p>Practice tests and online exams.</p><span class="soon">Coming soon</span></article>
+    <article class="card feature-card"><div class="symbol">📊</div><h3>Results & Performance</h3><p>View examination results and progress.</p><span class="soon">Coming soon</span></article>
+    <article class="card feature-card"><div class="symbol">📅</div><h3>Attendance</h3><p>Check your class attendance record.</p><span class="soon">Coming soon</span></article>
+    <article class="card feature-card"><div class="symbol">💳</div><h3>Fee Details</h3><p>View course fee and payment information.</p><span class="soon">Coming soon</span></article>
+    <article class="card feature-card"><div class="symbol">🏅</div><h3>Certificates</h3><p>Access course certificates when available.</p><span class="soon">Coming soon</span></article>
+    <article class="card feature-card"><div class="symbol">🔔</div><h3>Announcements</h3><p>Stay informed about institute updates.</p><span class="soon">Coming soon</span></article>
+  </section>
+</main>
+<footer class="footer">© 2026 ECE Computer Center · Kalpani Bazar</footer>
 <script>
-
-document.getElementById("profileName")
-.innerText =
-localStorage.getItem("studentName");
-
-document.getElementById("profileEmail")
-.innerText =
-localStorage.getItem("studentEmail");
-  
-function openCF(){
-
-let id = prompt(
-"Enter Note ID"
-);
-
-if(id === "CF101"){
-
-window.location.href =
-"/notes/cf101.html";
-
+const name=localStorage.getItem('studentName')||'Student';
+const email=localStorage.getItem('studentEmail')||'';
+if(!email){window.location.replace('/');}
+document.getElementById('welcomeName').textContent=name.split(' ')[0]||'Student';
+document.getElementById('profileName').textContent=name;
+document.getElementById('profileEmail').textContent=email;
+function logout(){localStorage.removeItem('studentName');localStorage.removeItem('studentEmail');localStorage.removeItem('studentToken');window.location.href='/';}
+async function loadNotes(){
+ const box=document.getElementById('notesGrid');
+ try{
+  const response=await fetch('/api/site');if(!response.ok)throw new Error();
+  const data=await response.json();
+  const notes=Array.isArray(data.notes)?data.notes:[];
+  box.replaceChildren();
+  if(!notes.length){box.innerHTML='<div class="card empty">No study materials have been added yet.</div>';return;}
+  notes.forEach((note,index)=>{
+   const card=document.createElement('article');card.className='card note-card';
+   const icon=document.createElement('div');icon.className='note-icon';icon.textContent=['📘','📗','📙','📕'][index%4];
+   const title=document.createElement('h3');title.textContent=note.title||'Study Notes';
+   const id=document.createElement('p');id.textContent='Note ID: '+(note.id||'Not assigned');
+   const button=document.createElement('button');button.className='primary';button.type='button';button.textContent='Open Notes';
+   button.addEventListener('click',()=>{
+    const url=String(note.url||'').trim();
+    if(!url){alert('This note link is not available yet.');return;}
+    if(!/^\/(?!\/)/.test(url)&&!/^https:\/\//i.test(url)){alert('This note link is invalid. Please contact the institute.');return;}
+    window.location.href=url;
+   });
+   card.append(icon,title,id,button);box.append(card);
+  });
+ }catch(error){box.innerHTML='<div class="card empty">Study materials could not be loaded. Please refresh the page.</div>';}
 }
-
-else{
-
-alert(
-"Wrong Note ID ❌"
-);
-
-}
-
-}
-
-function openEX(){
-
-let id = prompt(
-"Enter Note ID"
-);
-
-if(id === "EX202"){
-
-window.location.href =
-"/notes/ex202.html";
-
-}
-
-else{
-
-alert(
-"Wrong Note ID ❌"
-);
-
-}
-
-}
-function logout(){
-
-localStorage.clear();
-
-window.location.href = "/";
-
-}
-
+loadNotes();
 </script>
-
 </body>
-
 </html>
