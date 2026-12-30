@@ -116,6 +116,91 @@
       .contact-links{display:flex;gap:4px}.contact a{font-size:12px;padding:5px}
       footer{font-size:11px}.whatsapp{width:44px;height:44px;right:13px;bottom:13px}
     }
+  
+    /* Premium ECE refresh: blue, white, charcoal and restrained gold */
+    :root{--blue:#0756d9;--navy:#071d3b;--pale:#f4f7fc;--text:#14233d;--muted:#61718a;--line:#e1e7f0;--gold:#d9ad55;--ink:#101827}
+    body{background:#fff;color:var(--text);line-height:1.55}
+    header{height:72px;padding-inline:6%;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid #e7ebf2;box-shadow:0 8px 28px #071d3b0b}
+    .logo{font-size:22px;letter-spacing:-.7px;color:var(--navy)}
+    .logo:before{content:"ECE";display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;margin-right:9px;border-radius:11px;background:linear-gradient(145deg,#0756d9,#092653);color:#fff;font-size:12px;letter-spacing:.5px;vertical-align:middle;box-shadow:0 5px 13px #0756d933}
+    nav{gap:22px}nav a{font-size:13px;color:#293950;transition:color .2s}nav a:hover{color:var(--gold)}
+    .btn,.view-btn{border-radius:9px;background:var(--blue);transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover,.view-btn:hover{background:#0645ad;transform:translateY(-2px);box-shadow:0 8px 18px #0756d933}
+    nav .btn:last-child{background:var(--gold);color:#17243a}
+    .notice-bar{background:var(--navy);border-top:2px solid var(--gold);padding:9px 0}
+    .notice-text{font-size:13px;letter-spacing:.2px}
+    .hero{min-height:430px;grid-template-columns:48% 52%;padding-left:7%;background:radial-gradient(circle at 15% 20%,#174d91 0,transparent 42%),linear-gradient(120deg,#071d3b 0%,#0b3978 62%,#0756d9 100%);position:relative}
+    .hero:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),#f6dfaa,transparent 75%)}
+    .hero-text{padding:50px 30px 50px 0;max-width:640px;z-index:1}
+    .hero-text>span{background:#ffffff15;border:1px solid #ffffff35;color:#f8dfad;padding:7px 14px;letter-spacing:.25px}
+    .hero-text h1{font-size:clamp(34px,4.1vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:17px 0}
+    .hero-text p{font-size:16px;color:#dce9fb;max-width:490px;line-height:1.7}
+    .hero-text .btn{background:var(--gold);color:#14233d;padding:12px 20px}
+    .hero-text .btn:hover{background:#f0ce83}
+    .hero-images{min-height:430px;position:relative;padding:18px 0 18px 18px}
+    .hero-images:before{content:"";position:absolute;inset:18px 0 18px 18px;border:1px solid #ffffff55;border-radius:22px 0 0 22px;pointer-events:none;z-index:1}
+    .hero-images img{height:100%;min-height:394px;max-height:470px;object-fit:cover;object-position:center;border-radius:22px 0 0 22px;filter:saturate(.92)}
+    section{padding:58px 6%}
+    .title{font-size:clamp(25px,2.5vw,32px);letter-spacing:-.7px;color:var(--navy);margin-bottom:5px}
+    .subtitle{font-size:14px;color:var(--muted);margin-bottom:27px}
+    #courses{background:linear-gradient(180deg,#f4f7fc,#edf3fb)}
+    .course-list{gap:15px;max-width:1160px}
+    .course-list h3{min-height:100px;position:relative;overflow:hidden;border:1px solid #e1e8f2;border-radius:15px;padding:17px;font-size:16px;color:var(--navy);box-shadow:0 8px 24px #0a23450a;transition:transform .22s,box-shadow .22s,border-color .22s}
+    .course-list h3:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+    .course-list h3:hover{transform:translateY(-5px);border-color:#c6d7f1;box-shadow:0 14px 28px #0a23451a}
+    #gallery{background:#fff}
+    .gallery-grid{gap:17px;max-width:1160px}
+    .gallery-card{min-height:220px;padding:0 0 13px;overflow:hidden;align-items:stretch;justify-content:flex-end;background:#fff;border:1px solid #e5eaf1;border-radius:16px;box-shadow:0 9px 25px #0a23450d;transition:transform .22s,box-shadow .22s}
+    .gallery-card:hover{transform:translateY(-5px);box-shadow:0 16px 30px #0a23451a}
+    .gallery-card img{width:100%;height:170px;object-fit:cover;display:block}
+    .gallery-card h3{padding:0 12px;text-align:left;font-size:14px;color:var(--navy)}
+    .gallery-placeholder{display:none}
+    .admission-process{background:#f7f9fc}
+    .process-box{gap:16px;max-width:1160px}
+    .step{padding:23px 16px;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 8px 24px #0a234509;transition:transform .2s}
+    .step:hover{transform:translateY(-4px)}
+    .step span{width:38px;height:38px;background:var(--navy);border:2px solid var(--gold);font-size:15px}
+    .step h3{font-size:15px;color:var(--navy)}
+    .bottom-info{gap:20px;padding:0 6% 55px;background:#f7f9fc}
+    .documents-section,.notes{background:#fff;border:1px solid #e5eaf1;border-radius:17px;padding:25px;box-shadow:0 8px 24px #0a234509}
+    .documents-section .title,.notes .title{font-size:21px}
+    .documents-box{gap:12px}
+    .document-item{padding:11px 13px;background:#f5f8fc;border-radius:9px;font-size:13px}
+    .notes-grid{gap:12px}
+    .note-card{border:1px solid #e5eaf1;border-radius:12px;transition:border-color .2s,transform .2s}
+    .note-card:hover{border-color:#c4d4ed;transform:translateY(-2px)}
+    .contact{background:linear-gradient(115deg,#071d3b,#102e56);border-top:3px solid var(--gold);padding:32px 6%}
+    .contact h2{font-size:23px;color:#fff}
+    .contact a{padding:8px 13px;border:1px solid #ffffff2b;border-radius:8px;transition:background .2s,color .2s}
+    .contact a:hover{background:var(--gold);color:var(--navy)}
+    footer{background:#071321;color:#c8d1df;padding:17px;font-size:12px}
+    .whatsapp{box-shadow:0 8px 22px #0003;border:2px solid #fff}
+    .modal-card{border:1px solid #e7ebf2;box-shadow:0 24px 70px #071d3b35}
+    .modal-card button.action{background:var(--blue)}
+    @media(max-width:900px){
+      header{padding-inline:4%}.hero{min-height:370px}.hero-images{min-height:370px}.hero-images img{min-height:334px}
+      .course-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:650px){
+      header{height:62px}.logo{font-size:17px}.logo:before{width:32px;height:32px;font-size:10px;margin-right:7px}
+      .mobile-menu{top:62px;height:calc(100dvh - 62px);background:#fff}
+      .hero{grid-template-columns:1fr;padding:27px 5% 0;min-height:0}
+      .hero-text{padding:8px 0 24px}.hero-text h1{font-size:34px;letter-spacing:-.8px}
+      .hero-images{height:210px;min-height:210px;margin:0 -5%;padding:0}
+      .hero-images:before{inset:0;border-radius:0}
+      .hero-images img{height:210px;min-height:210px;border-radius:0;max-height:none}
+      section{padding:42px 4%}.title{font-size:25px}
+      .course-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .course-list h3{min-height:78px;font-size:14px;padding:12px}
+      .gallery-grid{gap:11px}.gallery-card{min-height:155px}.gallery-card img{height:115px}.gallery-card h3{font-size:12px}
+      .process-box{gap:10px}.step{padding:16px 9px}
+      .bottom-info{grid-template-columns:1fr;padding:0 4% 40px;gap:12px}
+      .documents-section,.notes{padding:19px}
+      .contact{padding:27px 4%}.contact h2{display:block;margin:0 0 12px}
+      .contact-links{display:flex;gap:8px}.contact a{font-size:12px;padding:7px 9px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
   </style>
 
 </head>
@@ -158,7 +243,7 @@
         <button class="btn" type="button" onclick="openAdmission()">Apply for Admission</button>
       </div>
       <div class="hero-images">
-        <img src="images/lab.jpg" alt="ECE Computer Center computer lab">
+        <img src="images/posterece.jpeg" alt="ECE Computer Center computer lab">
       </div>
     </section>
 
@@ -176,10 +261,10 @@
       <h2 class="title">📸 Our Gallery</h2>
       <p class="subtitle">Moments from ECE Computer Center</p>
       <div class="gallery-grid">
-        <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>🏫 Classroom</h3></div>
-        <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>👨‍🎓 Students</h3></div>
-        <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>💻 Computer Lab</h3></div>
-        <div class="gallery-card"><div class="gallery-placeholder" aria-hidden="true">▧</div><h3>🏆 Certificate Distribution</h3></div>
+        <div class="gallery-card"><img src="images/1.jpeg" alt="ECE classroom" loading="lazy"><h3>🏫 Classroom</h3></div>
+        <div class="gallery-card"><img src="images/2.jpeg" alt="ECE students" loading="lazy"><h3>👨‍🎓 Students</h3></div>
+        <div class="gallery-card"><img src="images/3.jpeg" alt="ECE computer training" loading="lazy"><h3>💻 Computer Training</h3></div>
+        <div class="gallery-card"><img src="images/4.jpeg" alt="ECE institute activities" loading="lazy"><h3>🏆 Institute Activities</h3></div>
       </div>
     </section>
 
