@@ -317,7 +317,8 @@
           status.textContent='Admission enquiry submitted. Email notification sent to the institute.';
         } catch(mailError) {
           console.error('Admission notification email failed:',mailError);
-          status.textContent='Admission enquiry submitted and saved. Email notification could not be sent; please check EmailJS template settings.';
+          const detail = mailError && (mailError.text || mailError.message) ? (mailError.text || mailError.message) : 'Unknown EmailJS error';
+          status.textContent='Admission enquiry saved, but EmailJS failed: ' + detail + (mailError && mailError.status ? ' (HTTP ' + mailError.status + ')' : '');
         }
         $("publicAdmissionForm").reset();
       } catch(error) { status.textContent=error.message||'Could not submit. Please try again.'; }
